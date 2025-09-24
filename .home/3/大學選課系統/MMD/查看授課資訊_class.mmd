@@ -1,0 +1,9 @@
+classDiagram
+LoginUI --> AuthenticationController
+AuthenticationController --> Teacher
+AuthenticationController --> CourseListUI
+CourseListUI --> CourseController
+CourseController --> Course
+CourseDetailUI --> Course
+CourseListUI --> CourseDetailUI
+Course --> Student

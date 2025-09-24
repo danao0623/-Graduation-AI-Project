@@ -1,0 +1,9 @@
+classDiagram
+LoginScreen --> AuthenticationController
+CourseManagementScreen --> CourseManagementController
+CourseManagementController --> Course
+CourseManagementController --> User
+Course --> Location
+Course --> Teacher
+CourseManagementScreen --> Course
+AuthenticationController --> User

@@ -1,0 +1,13 @@
+classDiagram
+LoginScreen --> AuthenticationController
+StatisticsAnalysisScreen --> StatisticsAnalysisController
+StatisticsAnalysisScreen --> AuthenticationController
+StatisticsAnalysisController --> ReportGenerator
+StatisticsAnalysisController --> AnalysisResult
+AuthenticationController --> User
+StatisticsAnalysisController --> DataSet
+DataSet --> DataPoint
+ReportGenerator --> Report
+StatisticsAnalysisController --> Database
+StatisticsAnalysisController --> Course
+StatisticsAnalysisController --> Semester

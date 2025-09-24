@@ -1,0 +1,12 @@
+classDiagram
+LoginUI --> AuthenticationController
+AuthenticationController --> Teacher
+AuthenticationController --> CourseController
+CourseController --> Course
+CourseController --> Student
+CourseListUI --> CourseController
+CourseListUI --> Student
+DownloadUI --> FileGenerator
+DownloadUI --> CourseController
+CourseController --> ErrorLogger
+LoginUI --> ErrorLogger

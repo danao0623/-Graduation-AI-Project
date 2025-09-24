@@ -1,0 +1,58 @@
+sequenceDiagram
+    actor User
+    participant LoginScreen
+    participant AuthenticationService
+    participant CourseAddForm
+    participant CourseAddController
+    participant Course
+    participant SystemLog
+    participant ErrorMessage
+    participant CourseListScreen
+
+    User->>LoginScreen: login(username, password)
+    LoginScreen->>AuthenticationService: verifyUser(username, password)
+    activate AuthenticationService
+    alt Authentication successful
+        AuthenticationService-->>LoginScreen: success
+        LoginScreen->>User: displaySuccessMessage()
+        User->>CourseAddForm: click "Add Course"
+        CourseAddForm->>CourseAddController: loadForm()
+        CourseAddController-->>CourseAddForm: displayForm()
+        User->>CourseAddForm: input course data(courseName, teacherName, time, location, credits)
+        CourseAddForm->>CourseAddController: submit(courseData)
+        activate CourseAddController
+        CourseAddController->>CourseAddController: validateCourseData(courseData)
+        alt Validation successful
+            CourseAddController->>CourseAddController: saveCourse(courseData)
+            CourseAddController->>Course: createCourse(courseData)
+            CourseAddController->>CourseListScreen: displayCourses()
+            CourseAddController-->>CourseAddForm: displaySuccessMessage()
+            CourseAddController->>SystemLog: logSuccess("Course added successfully")
+        else Course name exists
+            CourseAddController->>CourseAddController: checkCourseNameExists(courseName)
+            CourseAddController-->>CourseAddForm: displayErrorMessage("Course name already exists")
+        else Teacher not found
+            CourseAddController->>CourseAddController: checkTeacherExists(teacherName)
+            CourseAddController-->>CourseAddForm: displayErrorMessage("Teacher not found")
+        else Time conflict
+            CourseAddController->>CourseAddController: checkTimeConflict(time)
+            CourseAddController-->>CourseAddForm: displayErrorMessage("Time conflict")
+        else Data incomplete
+            CourseAddController-->>CourseAddForm: displayErrorMessage("Incomplete data")
+        else System error
+            CourseAddController->>SystemLog: logError("System error while adding course")
+            CourseAddController->>ErrorMessage: displayMessage("System error, please try again later.")
+        end
+        deactivate CourseAddController
+    else Authentication failed
+        AuthenticationService-->>LoginScreen: failure
+        LoginScreen->>User: displayErrorMessage("Invalid username or password")
+    end
+    deactivate AuthenticationService
+
+    alt User lacks permission
+        User->>CourseAddForm: click "Add Course"
+        CourseAddForm->>CourseAddController: submit(courseData)
+        CourseAddController->>CourseAddController: checkUserPermission()
+        CourseAddController-->>CourseAddForm: displayErrorMessage("Insufficient permissions")
+    end

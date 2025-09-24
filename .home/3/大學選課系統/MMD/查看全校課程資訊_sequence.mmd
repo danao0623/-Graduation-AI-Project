@@ -1,0 +1,62 @@
+sequenceDiagram
+    actor User
+    participant LoginUI
+    participant AuthenticationController
+    participant CourseListUI
+    participant CourseSearchController
+
+    User->>LoginUI: getLoginInfo(username, password)
+    LoginUI->>AuthenticationController: authenticate(username, password)
+    alt Authentication successful
+        AuthenticationController-->>LoginUI: displayLoginResult(true)
+        LoginUI->>CourseListUI: displayCourseList()
+        CourseListUI->>CourseSearchController: searchCourses(filterCriteria)
+        activate CourseSearchController
+        CourseSearchController-->>CourseListUI: courses
+        deactivate CourseSearchController
+        CourseListUI->>User: displayCourseList(courses)
+        
+        loop User interacts with course list
+            User->>CourseListUI: getFilterCriteria()
+            CourseListUI->>CourseSearchController: searchCourses(filterCriteria)
+            activate CourseSearchController
+            CourseSearchController-->>CourseListUI: courses
+            deactivate CourseSearchController
+            CourseListUI->>User: displayCourseList(courses)
+            User->>CourseListUI: getSelectedCourseID()
+            CourseListUI->>CourseSearchController: getCourseDetail(courseID)
+            activate CourseSearchController
+            CourseSearchController-->>CourseListUI: course
+            deactivate CourseSearchController
+            CourseListUI->>User: displayCourseDetail(course)
+            User->>CourseListUI: exportCourses()
+            CourseListUI->>CourseSearchController: exportCourses()
+            activate CourseSearchController
+            CourseSearchController-->>CourseListUI: url
+            deactivate CourseSearchController
+            CourseListUI->>User: displayExportResult(url)
+        end
+    else Authentication failed
+        AuthenticationController-->>LoginUI: displayLoginResult(false)
+        LoginUI->>User: displayErrorMessage("Invalid username or password")
+    end
+
+    alt System error
+        CourseSearchController->>CourseSearchController: detectSystemError()
+        CourseSearchController-->>CourseListUI: displayErrorMessage("System error. Please try again later.")
+    end
+
+    alt User does not have permission
+        AuthenticationController-->>CourseListUI: displayErrorMessage("Permission denied.")
+    end
+
+    alt Database connection error
+        CourseSearchController->>CourseSearchController: detectDatabaseError()
+        CourseSearchController-->>CourseListUI: displayErrorMessage("Database connection error. Please try again later.")
+    end
+
+    alt No courses found
+        CourseSearchController-->>CourseListUI: courses (empty list)
+        CourseListUI->>User: displayCourseList(empty list)
+        Note right of CourseListUI: Display "No courses found" message
+    end

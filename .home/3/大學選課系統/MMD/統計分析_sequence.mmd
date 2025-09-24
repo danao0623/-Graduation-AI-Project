@@ -1,0 +1,68 @@
+sequenceDiagram
+    actor User
+    participant LoginScreen
+    participant AuthenticationController
+    participant StatisticsAnalysisScreen
+    participant StatisticsAnalysisController
+    participant ReportGenerator
+    participant Database
+
+    User->>LoginScreen: username, password, Login
+    LoginScreen->>AuthenticationController: authenticate(username, password)
+    AuthenticationController->>Database: connect()
+    alt Database Connection Successful
+        Database-->>AuthenticationController: true
+        AuthenticationController->>User: Login Successful
+        User->>StatisticsAnalysisScreen: Access StatisticsAnalysis
+        StatisticsAnalysisScreen->>StatisticsAnalysisController: loadStatisticsModule()
+        alt Module Load Successful
+            StatisticsAnalysisController->>Database: connect()
+            alt Database Connection Successful
+                Database-->>StatisticsAnalysisController: true
+                StatisticsAnalysisController->>StatisticsAnalysisScreen: StatisticsAnalysis UI
+                StatisticsAnalysisScreen->>StatisticsAnalysisController: handleSemesterSelection(semester)
+                StatisticsAnalysisController->>Database: fetchData(query)
+                Database-->>StatisticsAnalysisController: DataSet
+                StatisticsAnalysisScreen->>StatisticsAnalysisController: handleCourseSelection(course)
+                StatisticsAnalysisController->>Database: fetchData(query)
+                Database-->>StatisticsAnalysisController: DataSet
+                StatisticsAnalysisScreen->>StatisticsAnalysisController: handleIndicatorSelection(indicator)
+                StatisticsAnalysisController->>StatisticsAnalysisController: generateReport()
+                StatisticsAnalysisController->>ReportGenerator: generate(reportFormat)
+                ReportGenerator-->>StatisticsAnalysisController: Report
+                StatisticsAnalysisScreen->>StatisticsAnalysisController: handleDownload() or handlePrint()
+                StatisticsAnalysisController->>StatisticsAnalysisScreen: Download/Print Success
+                StatisticsAnalysisScreen->>StatisticsAnalysisController: handleLogout()
+                StatisticsAnalysisController->>AuthenticationController: logout()
+                AuthenticationController->>User: Logout Successful
+            else Database Connection Failed
+                StatisticsAnalysisController-->>StatisticsAnalysisScreen: Database Connection Error
+            end
+        else Module Load Failed
+            StatisticsAnalysisController-->>StatisticsAnalysisScreen: Module Load Failed
+        end
+    else Authentication Failed
+        AuthenticationController-->>LoginScreen: Login Failed
+    end
+
+    StatisticsAnalysisScreen->>StatisticsAnalysisController: handleCancel()
+    StatisticsAnalysisController->>StatisticsAnalysisScreen: Return to previous step or main page
+
+
+    loop Data Validation
+        StatisticsAnalysisController->>Database: fetchData(query)
+        Database-->>StatisticsAnalysisController: DataSet
+        StatisticsAnalysisController->>StatisticsAnalysisController: validateData(DataSet)
+        alt Data Valid
+            
+        else Data Invalid
+            StatisticsAnalysisController->>StatisticsAnalysisScreen: Data Invalid
+        end
+    end
+
+    loop System Load Monitoring
+        StatisticsAnalysisController->>StatisticsAnalysisController: monitorSystemLoad()
+        alt System Overload
+            StatisticsAnalysisController->>StatisticsAnalysisScreen: System Overload
+        end
+    end

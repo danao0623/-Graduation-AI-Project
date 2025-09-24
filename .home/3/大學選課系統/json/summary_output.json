@@ -1,0 +1,3164 @@
+[
+  {
+    "use_case_id": 16,
+    "use_case_name": "選課",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 847,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "學生輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 848,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證學生帳號密碼"
+          },
+          {
+            "event_id": 849,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統回傳登入成功或失敗訊息"
+          },
+          {
+            "event_id": 850,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "學生瀏覽課程目錄"
+          },
+          {
+            "event_id": 851,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統查詢並顯示課程目錄資訊"
+          },
+          {
+            "event_id": 852,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示課程名稱、教師、時間、地點、學分等資訊"
+          },
+          {
+            "event_id": 853,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "學生選擇欲選修課程"
+          },
+          {
+            "event_id": 854,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統接收學生選課請求並檢查選課資格（人數上限、時間衝突等）"
+          },
+          {
+            "event_id": 855,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統回傳選課資格審核結果"
+          },
+          {
+            "event_id": 856,
+            "sequence_no": 10,
+            "type": "Process",
+            "description": "系統根據選課資格審核結果，決定是否將課程添加到學生選課清單"
+          },
+          {
+            "event_id": 857,
+            "sequence_no": 11,
+            "type": "Response",
+            "description": "系統更新學生選課清單"
+          },
+          {
+            "event_id": 858,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示選課成功或失敗訊息"
+          },
+          {
+            "event_id": 859,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "學生查看選課清單"
+          },
+          {
+            "event_id": 860,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統查詢學生選課清單"
+          },
+          {
+            "event_id": 861,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統顯示學生最新的選課清單"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 862,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "學生輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 863,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證帳號密碼"
+          },
+          {
+            "event_id": 864,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "顯示登入失敗訊息，提示檢查帳號密碼"
+          },
+          {
+            "event_id": 865,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "學生選擇課程進行選課"
+          },
+          {
+            "event_id": 866,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統檢查課程名額"
+          },
+          {
+            "event_id": 867,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "顯示課程已滿訊息"
+          },
+          {
+            "event_id": 868,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "學生選擇課程進行選課"
+          },
+          {
+            "event_id": 869,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統檢查課程時間與學生已選課程時間是否衝突"
+          },
+          {
+            "event_id": 870,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "顯示課程時間衝突訊息"
+          },
+          {
+            "event_id": 871,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "學生選擇課程進行選課"
+          },
+          {
+            "event_id": 872,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統檢查學生選課資格"
+          },
+          {
+            "event_id": 873,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "顯示學生無選課資格訊息，說明原因"
+          },
+          {
+            "event_id": 874,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "學生嘗試選課"
+          },
+          {
+            "event_id": 875,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統發生錯誤"
+          },
+          {
+            "event_id": 876,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "顯示系統錯誤訊息，記錄錯誤日誌，建議學生稍後重試或聯繫系統管理員"
+          },
+          {
+            "event_id": 877,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "學生嘗試選課"
+          },
+          {
+            "event_id": 878,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "選課資料庫發生錯誤"
+          },
+          {
+            "event_id": 879,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "顯示錯誤訊息，提示系統發生錯誤，請聯繫系統管理員"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 17,
+    "use_case_name": "退課",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 880,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "學生登入學生資訊系統"
+          },
+          {
+            "event_id": 881,
+            "sequence_no": 2,
+            "type": "Response",
+            "description": "系統驗證學生身份並顯示選課清單"
+          },
+          {
+            "event_id": 882,
+            "sequence_no": 3,
+            "type": "Request",
+            "description": "學生選擇欲退選的課程"
+          },
+          {
+            "event_id": 883,
+            "sequence_no": 4,
+            "type": "Process",
+            "description": "系統查詢課程資訊"
+          },
+          {
+            "event_id": 884,
+            "sequence_no": 5,
+            "type": "Response",
+            "description": "系統顯示退選確認視窗，包含課程名稱、學分數等資訊"
+          },
+          {
+            "event_id": 885,
+            "sequence_no": 6,
+            "type": "Request",
+            "description": "學生點擊『確認退選』按鈕"
+          },
+          {
+            "event_id": 886,
+            "sequence_no": 7,
+            "type": "Process",
+            "description": "系統驗證學生身份及退選資格"
+          },
+          {
+            "event_id": 887,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統更新學生選課清單，移除該課程"
+          },
+          {
+            "event_id": 888,
+            "sequence_no": 9,
+            "type": "Process",
+            "description": "系統記錄退選事件至系統日誌"
+          },
+          {
+            "event_id": 889,
+            "sequence_no": 10,
+            "type": "Response",
+            "description": "系統顯示退選成功訊息，並更新學生選課清單畫面"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 890,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "學生輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 891,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證帳號密碼"
+          },
+          {
+            "event_id": 892,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "顯示登入成功或錯誤訊息，提示重新輸入"
+          },
+          {
+            "event_id": 893,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "學生提交退課請求"
+          },
+          {
+            "event_id": 894,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統檢查學生選課清單是否為空"
+          },
+          {
+            "event_id": 895,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "顯示選課清單為空或繼續退課流程"
+          },
+          {
+            "event_id": 896,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "學生選擇欲退選課程"
+          },
+          {
+            "event_id": 897,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統檢查所選課程是否存在於學生選課清單中"
+          },
+          {
+            "event_id": 898,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "顯示課程存在或不存在的錯誤訊息"
+          },
+          {
+            "event_id": 899,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "學生確認退課"
+          },
+          {
+            "event_id": 900,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統檢查是否超過退選期限"
+          },
+          {
+            "event_id": 901,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "顯示未超過期限或已超過期限的錯誤訊息"
+          },
+          {
+            "event_id": 902,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "學生確認退課"
+          },
+          {
+            "event_id": 903,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統嘗試執行退課操作"
+          },
+          {
+            "event_id": 904,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "顯示退課成功或系統錯誤訊息"
+          },
+          {
+            "event_id": 905,
+            "sequence_no": 16,
+            "type": "Process",
+            "description": "系統記錄資料庫錯誤日誌"
+          },
+          {
+            "event_id": 906,
+            "sequence_no": 17,
+            "type": "Response",
+            "description": "顯示系統錯誤訊息，告知學生聯繫相關人員"
+          },
+          {
+            "event_id": 907,
+            "sequence_no": 18,
+            "type": "Process",
+            "description": "系統檢查學生權限"
+          },
+          {
+            "event_id": 908,
+            "sequence_no": 19,
+            "type": "Response",
+            "description": "顯示權限不足的錯誤訊息"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 18,
+    "use_case_name": "查詢課表",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 909,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "學生輸入帳號密碼"
+          },
+          {
+            "event_id": 910,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證帳號密碼"
+          },
+          {
+            "event_id": 911,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統回傳驗證結果，成功或失敗"
+          },
+          {
+            "event_id": 912,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "學生請求查詢課表"
+          },
+          {
+            "event_id": 913,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統查詢學生已選課程"
+          },
+          {
+            "event_id": 914,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統回傳學生已選課程清單"
+          },
+          {
+            "event_id": 915,
+            "sequence_no": 7,
+            "type": "Process",
+            "description": "系統根據已選課程查詢課表資料"
+          },
+          {
+            "event_id": 916,
+            "sequence_no": 8,
+            "type": "Response",
+            "description": "系統取得課表資料，包含時間、地點、教師等"
+          },
+          {
+            "event_id": 917,
+            "sequence_no": 9,
+            "type": "Process",
+            "description": "系統將課表資料轉換為易於閱讀的格式"
+          },
+          {
+            "event_id": 918,
+            "sequence_no": 10,
+            "type": "Response",
+            "description": "系統呈現課表資料給學生"
+          },
+          {
+            "event_id": 919,
+            "sequence_no": 11,
+            "type": "Request",
+            "description": "學生檢視課表"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 920,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "學生輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 921,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證學生帳號密碼"
+          },
+          {
+            "event_id": 922,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示登入失敗訊息，提示檢查帳號密碼"
+          },
+          {
+            "event_id": 923,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "學生請求查詢課表"
+          },
+          {
+            "event_id": 924,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統嘗試取得學生已選課程資訊"
+          },
+          {
+            "event_id": 925,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，提示使用者聯繫教務處或稍後再試"
+          },
+          {
+            "event_id": 926,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "學生請求查詢課表"
+          },
+          {
+            "event_id": 927,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統嘗試取得課表資料"
+          },
+          {
+            "event_id": 928,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，提示使用者聯繫教務處或稍後再試"
+          },
+          {
+            "event_id": 929,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "學生請求查詢課表"
+          },
+          {
+            "event_id": 930,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統檢查學生選課資訊"
+          },
+          {
+            "event_id": 931,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示訊息告知學生目前沒有選任何課程"
+          },
+          {
+            "event_id": 932,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "學生請求查詢課表"
+          },
+          {
+            "event_id": 933,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統偵測網路連線狀態"
+          },
+          {
+            "event_id": 934,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，提示使用者檢查網路連線"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 19,
+    "use_case_name": "新增課程",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 935,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "系辦人員登入系統"
+          },
+          {
+            "event_id": 936,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證系辦人員帳號密碼"
+          },
+          {
+            "event_id": 937,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示登入成功訊息，並導向主畫面"
+          },
+          {
+            "event_id": 938,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系辦人員點擊\"新增課程\"按鈕"
+          },
+          {
+            "event_id": 939,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統載入課程新增表單"
+          },
+          {
+            "event_id": 940,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示課程新增表單"
+          },
+          {
+            "event_id": 941,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "系辦人員輸入課程名稱、教師姓名、時間、地點、學分數等資訊"
+          },
+          {
+            "event_id": 942,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統儲存使用者輸入的課程資訊"
+          },
+          {
+            "event_id": 943,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示已儲存的課程資訊"
+          },
+          {
+            "event_id": 944,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "系辦人員點擊\"儲存\"按鈕"
+          },
+          {
+            "event_id": 945,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統驗證輸入資訊的完整性和正確性，並將資料儲存至資料庫"
+          },
+          {
+            "event_id": 946,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示儲存成功訊息，並導向課程列表頁面"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 947,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "使用者提交新增課程表單，資料不完整"
+          },
+          {
+            "event_id": 948,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證表單資料，發現資料不完整"
+          },
+          {
+            "event_id": 949,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，提示使用者填寫所有必填欄位"
+          },
+          {
+            "event_id": 950,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "使用者提交新增課程表單，課程名稱已存在"
+          },
+          {
+            "event_id": 951,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統驗證課程名稱，發現名稱重複"
+          },
+          {
+            "event_id": 952,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，提示使用者課程名稱重複"
+          },
+          {
+            "event_id": 953,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "使用者提交新增課程表單，教師姓名不存在"
+          },
+          {
+            "event_id": 954,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統驗證教師姓名，發現教師姓名不存在"
+          },
+          {
+            "event_id": 955,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，提示使用者輸入正確的教師姓名或新增教師"
+          },
+          {
+            "event_id": 956,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "使用者提交新增課程表單，課程時間與既有課程衝突"
+          },
+          {
+            "event_id": 957,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統比對課程時間，發現時間衝突"
+          },
+          {
+            "event_id": 958,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，提示使用者此時間段已有其他課程安排"
+          },
+          {
+            "event_id": 959,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "使用者提交新增課程表單"
+          },
+          {
+            "event_id": 960,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統處理過程中發生錯誤"
+          },
+          {
+            "event_id": 961,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，並記錄錯誤日誌，建議使用者稍後重試或聯繫系統管理員"
+          },
+          {
+            "event_id": 962,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "使用者提交新增課程表單"
+          },
+          {
+            "event_id": 963,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統驗證使用者權限，發現使用者無權限新增課程"
+          },
+          {
+            "event_id": 964,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，提示使用者無權限新增課程"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 20,
+    "use_case_name": "修改課程資訊",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 965,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "系辦人員登入系統"
+          },
+          {
+            "event_id": 966,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證登入資訊"
+          },
+          {
+            "event_id": 967,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示課程管理主畫面或錯誤訊息"
+          },
+          {
+            "event_id": 968,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系辦人員選擇「課程管理」模組"
+          },
+          {
+            "event_id": 969,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統載入課程管理介面"
+          },
+          {
+            "event_id": 970,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示課程列表"
+          },
+          {
+            "event_id": 971,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "系辦人員選擇欲修改的課程"
+          },
+          {
+            "event_id": 972,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統查詢選定課程資訊"
+          },
+          {
+            "event_id": 973,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示課程詳細資訊及修改介面"
+          },
+          {
+            "event_id": 974,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "系辦人員輸入修改後的課程資訊"
+          },
+          {
+            "event_id": 975,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統驗證輸入資訊"
+          },
+          {
+            "event_id": 976,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示驗證結果(錯誤訊息或成功提示)"
+          },
+          {
+            "event_id": 977,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "系辦人員點擊「儲存」按鈕"
+          },
+          {
+            "event_id": 978,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統儲存修改後的課程資訊並更新相關列表"
+          },
+          {
+            "event_id": 979,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統顯示修改成功訊息及更新後的課程列表"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 980,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "使用者輸入使用者名稱及密碼進行系統登入"
+          },
+          {
+            "event_id": 981,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證使用者名稱及密碼"
+          },
+          {
+            "event_id": 982,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示登入失敗訊息，並要求重新登入"
+          },
+          {
+            "event_id": 983,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "使用者嘗試修改課程資訊"
+          },
+          {
+            "event_id": 984,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統檢查課程是否存在"
+          },
+          {
+            "event_id": 985,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示「課程不存在」的錯誤訊息"
+          },
+          {
+            "event_id": 986,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "使用者輸入課程時間"
+          },
+          {
+            "event_id": 987,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統驗證時間格式"
+          },
+          {
+            "event_id": 988,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示「時間格式錯誤」的錯誤訊息，並提示正確格式"
+          },
+          {
+            "event_id": 989,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "使用者輸入課程地點"
+          },
+          {
+            "event_id": 990,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統驗證地點是否存在"
+          },
+          {
+            "event_id": 991,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示「地點不存在」的錯誤訊息，並提供可選的地點列表"
+          },
+          {
+            "event_id": 992,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "使用者輸入課程教師"
+          },
+          {
+            "event_id": 993,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統驗證教師是否存在"
+          },
+          {
+            "event_id": 994,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統顯示「教師不存在」的錯誤訊息，並提供可選的教師列表"
+          },
+          {
+            "event_id": 995,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "使用者提交課程修改資訊"
+          },
+          {
+            "event_id": 996,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統檢查欄位是否填寫完整"
+          },
+          {
+            "event_id": 997,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "系統顯示「請填寫所有必填欄位」的錯誤訊息，並標示未填寫的欄位"
+          },
+          {
+            "event_id": 998,
+            "sequence_no": 19,
+            "type": "Request",
+            "description": "使用者嘗試修改課程資訊"
+          },
+          {
+            "event_id": 999,
+            "sequence_no": 20,
+            "type": "Process",
+            "description": "系統檢查使用者權限"
+          },
+          {
+            "event_id": 1000,
+            "sequence_no": 21,
+            "type": "Response",
+            "description": "系統顯示「您無權限修改此課程資訊」的錯誤訊息"
+          },
+          {
+            "event_id": 1001,
+            "sequence_no": 22,
+            "type": "Request",
+            "description": "使用者嘗試修改課程資訊"
+          },
+          {
+            "event_id": 1002,
+            "sequence_no": 23,
+            "type": "Process",
+            "description": "系統處理課程修改請求"
+          },
+          {
+            "event_id": 1003,
+            "sequence_no": 24,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息，並記錄錯誤日誌，建議聯繫系統管理員"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 21,
+    "use_case_name": "核准學生選課",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1004,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "系辦人員登入系統"
+          },
+          {
+            "event_id": 1005,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證系辦人員帳號密碼"
+          },
+          {
+            "event_id": 1006,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示系統主畫面或選課審核頁面"
+          },
+          {
+            "event_id": 1007,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系辦人員選擇待審核的學生選課申請"
+          },
+          {
+            "event_id": 1008,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統讀取選定的學生選課申請資料"
+          },
+          {
+            "event_id": 1009,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示學生的選課資訊，包含課程名稱、學分數、時間衝突等資訊"
+          },
+          {
+            "event_id": 1010,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "系辦人員審核選課申請並點擊\"核准\"按鈕"
+          },
+          {
+            "event_id": 1011,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統檢查選課申請是否存在時間衝突或其他問題，並更新學生選課記錄狀態為\"已核准\""
+          },
+          {
+            "event_id": 1012,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示核准成功訊息"
+          },
+          {
+            "event_id": 1013,
+            "sequence_no": 10,
+            "type": "Process",
+            "description": "系統發送通知給學生，告知選課已獲核准"
+          },
+          {
+            "event_id": 1014,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統記錄審核結果及相關資訊"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1015,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "學生送出選課申請"
+          },
+          {
+            "event_id": 1016,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統檢查選課申請"
+          },
+          {
+            "event_id": 1017,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示選課結果或錯誤訊息"
+          },
+          {
+            "event_id": 1018,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系統發生錯誤"
+          },
+          {
+            "event_id": 1019,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統記錄錯誤日誌並通知系統管理員"
+          },
+          {
+            "event_id": 1020,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息"
+          },
+          {
+            "event_id": 1021,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "學生選課與已選課程時間衝突"
+          },
+          {
+            "event_id": 1022,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統偵測到時間衝突"
+          },
+          {
+            "event_id": 1023,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統提示時間衝突訊息"
+          },
+          {
+            "event_id": 1024,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "系辦人員審核選課申請"
+          },
+          {
+            "event_id": 1025,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系辦人員決定是否核准或拒絕申請"
+          },
+          {
+            "event_id": 1026,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統更新選課狀態並通知學生"
+          },
+          {
+            "event_id": 1027,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "學生選課額滿"
+          },
+          {
+            "event_id": 1028,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統偵測到課程額滿"
+          },
+          {
+            "event_id": 1029,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統提示額滿訊息"
+          },
+          {
+            "event_id": 1030,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "系辦人員拒絕額滿課程的選課申請"
+          },
+          {
+            "event_id": 1031,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系辦人員拒絕申請並通知學生"
+          },
+          {
+            "event_id": 1032,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "系統更新選課狀態"
+          },
+          {
+            "event_id": 1033,
+            "sequence_no": 19,
+            "type": "Request",
+            "description": "系統長時間無回應"
+          },
+          {
+            "event_id": 1034,
+            "sequence_no": 20,
+            "type": "Process",
+            "description": "系統判斷為超時"
+          },
+          {
+            "event_id": 1035,
+            "sequence_no": 21,
+            "type": "Response",
+            "description": "系統顯示超時訊息"
+          },
+          {
+            "event_id": 1036,
+            "sequence_no": 22,
+            "type": "Request",
+            "description": "系統找不到學生資料"
+          },
+          {
+            "event_id": 1037,
+            "sequence_no": 23,
+            "type": "Process",
+            "description": "系統檢查學生資料"
+          },
+          {
+            "event_id": 1038,
+            "sequence_no": 24,
+            "type": "Response",
+            "description": "系統顯示錯誤訊息"
+          },
+          {
+            "event_id": 1039,
+            "sequence_no": 25,
+            "type": "Request",
+            "description": "使用者嘗試核准選課但權限不足"
+          },
+          {
+            "event_id": 1040,
+            "sequence_no": 26,
+            "type": "Process",
+            "description": "系統驗證使用者權限"
+          },
+          {
+            "event_id": 1041,
+            "sequence_no": 27,
+            "type": "Response",
+            "description": "系統顯示權限不足訊息"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 22,
+    "use_case_name": "查看授課資訊",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1042,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "教師輸入帳號密碼"
+          },
+          {
+            "event_id": 1043,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證教師帳號密碼"
+          },
+          {
+            "event_id": 1044,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示驗證結果，成功則顯示課程列表"
+          },
+          {
+            "event_id": 1045,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教師選擇課程"
+          },
+          {
+            "event_id": 1046,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統根據課程ID查詢課程詳細資訊"
+          },
+          {
+            "event_id": 1047,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示課程詳細資訊(課程名稱、時間、地點、學生名單、教材)"
+          },
+          {
+            "event_id": 1048,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "教師選擇瀏覽、列印或下載操作"
+          },
+          {
+            "event_id": 1049,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統根據教師選擇執行對應操作"
+          },
+          {
+            "event_id": 1050,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示操作結果或提供下載檔案"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1051,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "教師輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 1052,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證教師帳號密碼"
+          },
+          {
+            "event_id": 1053,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "顯示錯誤訊息：帳號密碼錯誤，請檢查後重新輸入"
+          },
+          {
+            "event_id": 1054,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教師請求查看授課資訊"
+          },
+          {
+            "event_id": 1055,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統驗證教師身份"
+          },
+          {
+            "event_id": 1056,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "顯示錯誤訊息：系統驗證失敗，請聯繫系統管理員"
+          },
+          {
+            "event_id": 1057,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "教師請求查看授課資訊"
+          },
+          {
+            "event_id": 1058,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統查詢教師授課資訊"
+          },
+          {
+            "event_id": 1059,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "顯示訊息：目前未教授任何課程"
+          },
+          {
+            "event_id": 1060,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "教師請求查看特定課程資訊"
+          },
+          {
+            "event_id": 1061,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統查詢特定課程資訊"
+          },
+          {
+            "event_id": 1062,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "顯示錯誤訊息：課程資訊可能已刪除或不存在"
+          },
+          {
+            "event_id": 1063,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "教師請求查看授課資訊"
+          },
+          {
+            "event_id": 1064,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統處理請求"
+          },
+          {
+            "event_id": 1065,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "顯示錯誤訊息：系統發生錯誤，請稍後再試或聯繫系統管理員"
+          },
+          {
+            "event_id": 1066,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "教師請求查看授課資訊"
+          },
+          {
+            "event_id": 1067,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統嘗試連線資料庫"
+          },
+          {
+            "event_id": 1068,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "顯示錯誤訊息：網路連線異常，請檢查網路連線"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 23,
+    "use_case_name": "管理學生名單",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1069,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "教師輸入帳號密碼"
+          },
+          {
+            "event_id": 1070,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證教師帳號密碼"
+          },
+          {
+            "event_id": 1071,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示驗證結果，成功則顯示課程列表，失敗則顯示錯誤訊息"
+          },
+          {
+            "event_id": 1072,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教師選擇一門課程"
+          },
+          {
+            "event_id": 1073,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統根據課程ID查詢學生名單"
+          },
+          {
+            "event_id": 1074,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示該課程的學生名單(學號、姓名)"
+          },
+          {
+            "event_id": 1075,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "教師瀏覽學生名單"
+          },
+          {
+            "event_id": 1076,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統顯示學生名單"
+          },
+          {
+            "event_id": 1077,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示學生名單"
+          },
+          {
+            "event_id": 1078,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "教師選擇下載學生名單，並選擇檔案格式"
+          },
+          {
+            "event_id": 1079,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統根據選擇的檔案格式產生學生名單檔案"
+          },
+          {
+            "event_id": 1080,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統提供下載連結或直接下載檔案"
+          },
+          {
+            "event_id": 1081,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "教師選擇登出"
+          },
+          {
+            "event_id": 1082,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統清除教師登入狀態"
+          },
+          {
+            "event_id": 1083,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統導向登入頁面"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1084,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "教師輸入使用者名稱和密碼進行登入"
+          },
+          {
+            "event_id": 1085,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證使用者名稱和密碼"
+          },
+          {
+            "event_id": 1086,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示登入失敗訊息並要求重新登入"
+          },
+          {
+            "event_id": 1087,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教師選擇課程"
+          },
+          {
+            "event_id": 1088,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統檢查課程是否存在"
+          },
+          {
+            "event_id": 1089,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示課程不存在的錯誤訊息"
+          },
+          {
+            "event_id": 1090,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "教師嘗試存取學生名單"
+          },
+          {
+            "event_id": 1091,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統偵測到系統錯誤，例如資料庫連線失敗"
+          },
+          {
+            "event_id": 1092,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示系統錯誤訊息並記錄錯誤日誌"
+          },
+          {
+            "event_id": 1093,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "教師嘗試存取學生名單"
+          },
+          {
+            "event_id": 1094,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統檢查教師權限"
+          },
+          {
+            "event_id": 1095,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示權限不足的訊息"
+          },
+          {
+            "event_id": 1096,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "教師選擇課程查看學生名單"
+          },
+          {
+            "event_id": 1097,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統查詢該課程學生資料"
+          },
+          {
+            "event_id": 1098,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統顯示訊息告知該課程沒有學生"
+          },
+          {
+            "event_id": 1099,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "教師請求下載學生名單"
+          },
+          {
+            "event_id": 1100,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統嘗試下載學生名單"
+          },
+          {
+            "event_id": 1101,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "系統顯示下載失敗訊息並記錄錯誤日誌"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 24,
+    "use_case_name": "輸入成績",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1102,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "教師輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 1103,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證教師帳號密碼"
+          },
+          {
+            "event_id": 1104,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示登入成功或失敗訊息，成功則顯示可教授課程列表"
+          },
+          {
+            "event_id": 1105,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教師選擇要輸入成績的課程"
+          },
+          {
+            "event_id": 1106,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統根據教師選擇，查詢該課程所有學生資料"
+          },
+          {
+            "event_id": 1107,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示該課程所有學生的姓名和學號"
+          },
+          {
+            "event_id": 1108,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "教師為每位學生輸入成績"
+          },
+          {
+            "event_id": 1109,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統驗證輸入成績格式及範圍"
+          },
+          {
+            "event_id": 1110,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示輸入成績結果，若有錯誤則提示錯誤訊息"
+          },
+          {
+            "event_id": 1111,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "教師確認輸入的成績"
+          },
+          {
+            "event_id": 1112,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統將確認後的成績資料進行儲存"
+          },
+          {
+            "event_id": 1113,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示成績輸入成功的訊息"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1114,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "教師輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 1115,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證教師帳號密碼"
+          },
+          {
+            "event_id": 1116,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "顯示登入失敗訊息，提示教師檢查帳號密碼"
+          },
+          {
+            "event_id": 1117,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教師選擇課程並輸入成績"
+          },
+          {
+            "event_id": 1118,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統檢查課程是否存在"
+          },
+          {
+            "event_id": 1119,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "顯示課程不存在訊息，提示教師選擇有效課程"
+          },
+          {
+            "event_id": 1120,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "教師輸入成績"
+          },
+          {
+            "event_id": 1121,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統驗證成績格式是否正確"
+          },
+          {
+            "event_id": 1122,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "顯示成績格式錯誤訊息，提示教師輸入正確格式"
+          },
+          {
+            "event_id": 1123,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "教師輸入成績"
+          },
+          {
+            "event_id": 1124,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統檢查成績是否重複"
+          },
+          {
+            "event_id": 1125,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "顯示成績重複訊息，提供修改或取消選項"
+          },
+          {
+            "event_id": 1126,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "教師輸入成績"
+          },
+          {
+            "event_id": 1127,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統處理成績輸入，發生系統錯誤"
+          },
+          {
+            "event_id": 1128,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "顯示系統錯誤訊息，記錄錯誤日誌，建議教師稍後重試或聯繫系統管理員"
+          },
+          {
+            "event_id": 1129,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "教師輸入成績"
+          },
+          {
+            "event_id": 1130,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統偵測網路斷線"
+          },
+          {
+            "event_id": 1131,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "顯示網路連線錯誤訊息，請教師檢查網路連線後重試"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 25,
+    "use_case_name": "系統維護",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1132,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "系統管理員輸入帳號密碼並請求登入"
+          },
+          {
+            "event_id": 1133,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證帳號密碼及系統維護權限"
+          },
+          {
+            "event_id": 1134,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統返回登入成功或失敗訊息"
+          },
+          {
+            "event_id": 1135,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系統管理員選擇\"系統維護\"選單"
+          },
+          {
+            "event_id": 1136,
+            "sequence_no": 5,
+            "type": "Response",
+            "description": "系統顯示維護任務類型選單"
+          },
+          {
+            "event_id": 1137,
+            "sequence_no": 6,
+            "type": "Request",
+            "description": "系統管理員選擇維護任務類型"
+          },
+          {
+            "event_id": 1138,
+            "sequence_no": 7,
+            "type": "Process",
+            "description": "系統根據選擇的任務類型，準備相關參數和腳本"
+          },
+          {
+            "event_id": 1139,
+            "sequence_no": 8,
+            "type": "Response",
+            "description": "系統顯示已選取的維護任務"
+          },
+          {
+            "event_id": 1140,
+            "sequence_no": 9,
+            "type": "Request",
+            "description": "系統管理員確認並提交維護任務"
+          },
+          {
+            "event_id": 1141,
+            "sequence_no": 10,
+            "type": "Process",
+            "description": "系統執行相對應的維護任務程序"
+          },
+          {
+            "event_id": 1142,
+            "sequence_no": 11,
+            "type": "Response",
+            "description": "系統顯示任務執行進度"
+          },
+          {
+            "event_id": 1143,
+            "sequence_no": 12,
+            "type": "Process",
+            "description": "系統完成維護任務並記錄日誌"
+          },
+          {
+            "event_id": 1144,
+            "sequence_no": 13,
+            "type": "Response",
+            "description": "系統顯示任務執行結果（成功或失敗）"
+          },
+          {
+            "event_id": 1145,
+            "sequence_no": 14,
+            "type": "Request",
+            "description": "系統管理員確認維護任務結果"
+          },
+          {
+            "event_id": 1146,
+            "sequence_no": 15,
+            "type": "Request",
+            "description": "系統管理員請求登出"
+          },
+          {
+            "event_id": 1147,
+            "sequence_no": 16,
+            "type": "Process",
+            "description": "系統處理登出請求"
+          },
+          {
+            "event_id": 1148,
+            "sequence_no": 17,
+            "type": "Response",
+            "description": "系統返回登出成功訊息"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1149,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "使用者輸入使用者名稱和密碼進行登入"
+          },
+          {
+            "event_id": 1150,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證使用者名稱和密碼"
+          },
+          {
+            "event_id": 1151,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統回饋登入成功或提示使用者名稱或密碼錯誤"
+          },
+          {
+            "event_id": 1152,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系統管理員嘗試訪問系統維護功能"
+          },
+          {
+            "event_id": 1153,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統檢查系統管理員的維護權限"
+          },
+          {
+            "event_id": 1154,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統回饋權限允許或拒絕訪問並提示錯誤訊息"
+          },
+          {
+            "event_id": 1155,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "系統發起資料庫備份"
+          },
+          {
+            "event_id": 1156,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統執行資料庫備份，並監控備份過程"
+          },
+          {
+            "event_id": 1157,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統回饋備份成功或記錄錯誤日誌並通知系統管理員"
+          },
+          {
+            "event_id": 1158,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "系統發起系統更新"
+          },
+          {
+            "event_id": 1159,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統下載並安裝系統更新包"
+          },
+          {
+            "event_id": 1160,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統回饋更新成功或記錄錯誤日誌並通知系統管理員"
+          },
+          {
+            "event_id": 1161,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "系統發起程式碼部署"
+          },
+          {
+            "event_id": 1162,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統執行程式碼部署，並監控部署過程"
+          },
+          {
+            "event_id": 1163,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統回饋部署成功或記錄錯誤日誌並通知系統管理員"
+          },
+          {
+            "event_id": 1164,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "系統執行維護任務"
+          },
+          {
+            "event_id": 1165,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統監控系統資源使用情況"
+          },
+          {
+            "event_id": 1166,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "系統回饋資源充足或系統資源不足，暫停任務並通知系統管理員"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 26,
+    "use_case_name": "使用者管理",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1167,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "系統管理員輸入帳號密碼並提交登入請求"
+          },
+          {
+            "event_id": 1168,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證系統管理員帳號密碼"
+          },
+          {
+            "event_id": 1169,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統返回登入成功或失敗訊息，並根據結果顯示對應介面"
+          },
+          {
+            "event_id": 1170,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系統管理員點擊\"使用者管理\"模組"
+          },
+          {
+            "event_id": 1171,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統載入使用者管理介面"
+          },
+          {
+            "event_id": 1172,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示使用者管理介面，包含新增、修改、刪除使用者選項"
+          },
+          {
+            "event_id": 1173,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "系統管理員選擇\"新增使用者\"、\"修改使用者\"或\"刪除使用者\"功能"
+          },
+          {
+            "event_id": 1174,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統根據所選功能載入對應的使用者資訊輸入介面"
+          },
+          {
+            "event_id": 1175,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示對應的使用者資訊輸入介面"
+          },
+          {
+            "event_id": 1176,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "系統管理員輸入或修改使用者資訊並提交"
+          },
+          {
+            "event_id": 1177,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統驗證輸入資訊的有效性"
+          },
+          {
+            "event_id": 1178,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統返回驗證結果，顯示錯誤訊息或繼續後續步驟"
+          },
+          {
+            "event_id": 1179,
+            "sequence_no": 13,
+            "type": "Process",
+            "description": "系統根據驗證結果新增、修改或刪除使用者帳號"
+          },
+          {
+            "event_id": 1180,
+            "sequence_no": 14,
+            "type": "Response",
+            "description": "系統顯示操作結果訊息（例如：成功新增使用者、成功修改使用者、成功刪除使用者）"
+          },
+          {
+            "event_id": 1181,
+            "sequence_no": 15,
+            "type": "Process",
+            "description": "系統更新使用者列表"
+          },
+          {
+            "event_id": 1182,
+            "sequence_no": 16,
+            "type": "Response",
+            "description": "系統更新後的使用者列表顯示在介面上"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1183,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "系統管理員輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 1184,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證帳號密碼"
+          },
+          {
+            "event_id": 1185,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "顯示錯誤訊息：帳號或密碼錯誤"
+          },
+          {
+            "event_id": 1186,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系統管理員輸入使用者資訊"
+          },
+          {
+            "event_id": 1187,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統驗證使用者資訊完整性及有效性"
+          },
+          {
+            "event_id": 1188,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "顯示錯誤訊息：使用者名稱已存在/密碼格式錯誤/缺少必填欄位"
+          },
+          {
+            "event_id": 1189,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "系統管理員嘗試執行操作"
+          },
+          {
+            "event_id": 1190,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統驗證使用者權限"
+          },
+          {
+            "event_id": 1191,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "顯示錯誤訊息：無權限執行此操作"
+          },
+          {
+            "event_id": 1192,
+            "sequence_no": 10,
+            "type": "Process",
+            "description": "系統嘗試執行資料庫操作"
+          },
+          {
+            "event_id": 1193,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "資料庫操作失敗"
+          },
+          {
+            "event_id": 1194,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "顯示錯誤訊息：資料庫操作失敗，並記錄錯誤日誌"
+          },
+          {
+            "event_id": 1195,
+            "sequence_no": 13,
+            "type": "Process",
+            "description": "系統發生異常"
+          },
+          {
+            "event_id": 1196,
+            "sequence_no": 14,
+            "type": "Response",
+            "description": "顯示錯誤訊息：系統異常，並記錄錯誤日誌"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 27,
+    "use_case_name": "權限設定",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1197,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "系統管理員輸入帳號密碼"
+          },
+          {
+            "event_id": 1198,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證帳號密碼"
+          },
+          {
+            "event_id": 1199,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統回傳驗證結果，登入成功或失敗訊息"
+          },
+          {
+            "event_id": 1200,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系統管理員點擊權限設定頁面連結"
+          },
+          {
+            "event_id": 1201,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統載入權限設定頁面"
+          },
+          {
+            "event_id": 1202,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示權限設定頁面"
+          },
+          {
+            "event_id": 1203,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "系統管理員選擇角色"
+          },
+          {
+            "event_id": 1204,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統篩選該角色的權限選項"
+          },
+          {
+            "event_id": 1205,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示該角色的權限選項"
+          },
+          {
+            "event_id": 1206,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "系統管理員選擇權限選項並勾選或取消"
+          },
+          {
+            "event_id": 1207,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統記錄權限設定變更"
+          },
+          {
+            "event_id": 1208,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示權限設定變更摘要"
+          },
+          {
+            "event_id": 1209,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "系統管理員點擊確認按鈕"
+          },
+          {
+            "event_id": 1210,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統儲存權限設定到資料庫"
+          },
+          {
+            "event_id": 1211,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統顯示設定成功訊息"
+          },
+          {
+            "event_id": 1212,
+            "sequence_no": 16,
+            "type": "Process",
+            "description": "系統更新角色權限資料庫"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1213,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "系統管理員輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 1214,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證帳號密碼"
+          },
+          {
+            "event_id": 1215,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "顯示錯誤訊息：使用者名稱或密碼錯誤"
+          },
+          {
+            "event_id": 1216,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系統管理員嘗試訪問權限設定頁面"
+          },
+          {
+            "event_id": 1217,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統檢查使用者權限"
+          },
+          {
+            "event_id": 1218,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "顯示錯誤訊息：系統錯誤或權限不足"
+          },
+          {
+            "event_id": 1219,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "系統管理員選擇一個角色"
+          },
+          {
+            "event_id": 1220,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統查詢角色是否存在"
+          },
+          {
+            "event_id": 1221,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "顯示錯誤訊息：角色不存在"
+          },
+          {
+            "event_id": 1222,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "系統管理員嘗試設定一個權限"
+          },
+          {
+            "event_id": 1223,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統查詢權限是否存在"
+          },
+          {
+            "event_id": 1224,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "顯示錯誤訊息：權限不存在"
+          },
+          {
+            "event_id": 1225,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "系統嘗試更新權限設定資料庫"
+          },
+          {
+            "event_id": 1226,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "資料庫操作失敗"
+          },
+          {
+            "event_id": 1227,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "顯示錯誤訊息：系統錯誤，並記錄錯誤日誌"
+          },
+          {
+            "event_id": 1228,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "系統管理員取消權限設定"
+          },
+          {
+            "event_id": 1229,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統取消權限設定操作"
+          },
+          {
+            "event_id": 1230,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "返回權限設定頁面"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 28,
+    "use_case_name": "查看全校課程資訊",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1231,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "教務處人員輸入帳號密碼並點擊登入"
+          },
+          {
+            "event_id": 1232,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證教務處人員身份"
+          },
+          {
+            "event_id": 1233,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "顯示登入成功訊息或錯誤訊息"
+          },
+          {
+            "event_id": 1234,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教務處人員請求查看全校課程列表"
+          },
+          {
+            "event_id": 1235,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統查詢並整理全校課程資訊"
+          },
+          {
+            "event_id": 1236,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "顯示全校課程列表頁面，包含課程名稱、課程編號、授課教師、開課學院、時間地點等資訊"
+          },
+          {
+            "event_id": 1237,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "教務處人員輸入篩選條件"
+          },
+          {
+            "event_id": 1238,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統根據篩選條件過濾課程資訊"
+          },
+          {
+            "event_id": 1239,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "顯示篩選後的課程列表"
+          },
+          {
+            "event_id": 1240,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "教務處人員選擇特定課程"
+          },
+          {
+            "event_id": 1241,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統查詢並整理該課程詳細資訊"
+          },
+          {
+            "event_id": 1242,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "顯示該課程詳細資訊，例如課程大綱、學生名單等"
+          },
+          {
+            "event_id": 1243,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "教務處人員選擇導出課程資訊"
+          },
+          {
+            "event_id": 1244,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統將課程資訊轉換為Excel或PDF格式"
+          },
+          {
+            "event_id": 1245,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統提示導出成功並提供下載連結或檔案"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1246,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "使用者輸入帳號密碼進行登入"
+          },
+          {
+            "event_id": 1247,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證帳號密碼"
+          },
+          {
+            "event_id": 1248,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "顯示登入失敗訊息，要求重新登入"
+          },
+          {
+            "event_id": 1249,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "使用者請求查看全校課程資訊"
+          },
+          {
+            "event_id": 1250,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統偵測到系統錯誤"
+          },
+          {
+            "event_id": 1251,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "顯示系統錯誤訊息，記錄錯誤日誌，建議教務人員稍後重試或聯繫系統管理員"
+          },
+          {
+            "event_id": 1252,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "非教務處人員請求查看全校課程資訊"
+          },
+          {
+            "event_id": 1253,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統驗證使用者權限"
+          },
+          {
+            "event_id": 1254,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "顯示權限不足訊息，拒絕請求"
+          },
+          {
+            "event_id": 1255,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "使用者請求查看全校課程資訊"
+          },
+          {
+            "event_id": 1256,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統嘗試連接資料庫"
+          },
+          {
+            "event_id": 1257,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "顯示資料庫連線錯誤訊息，建議教務人員稍後重試或聯繫系統管理員"
+          },
+          {
+            "event_id": 1258,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "使用者輸入篩選條件並請求查看課程資訊"
+          },
+          {
+            "event_id": 1259,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統根據篩選條件搜尋課程資訊"
+          },
+          {
+            "event_id": 1260,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "顯示『沒有符合條件的課程』訊息"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 29,
+    "use_case_name": "統計分析",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1261,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "教務處人員輸入帳號密碼並點擊登入"
+          },
+          {
+            "event_id": 1262,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證帳號密碼"
+          },
+          {
+            "event_id": 1263,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示登入成功訊息並導向主畫面"
+          },
+          {
+            "event_id": 1264,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教務處人員點擊\"統計分析\"功能模組"
+          },
+          {
+            "event_id": 1265,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統載入統計分析功能模組"
+          },
+          {
+            "event_id": 1266,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示統計分析功能介面"
+          },
+          {
+            "event_id": 1267,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "教務處人員選擇學期與課程"
+          },
+          {
+            "event_id": 1268,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統根據選擇條件篩選資料"
+          },
+          {
+            "event_id": 1269,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示已選條件"
+          },
+          {
+            "event_id": 1270,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "教務處人員選擇統計指標"
+          },
+          {
+            "event_id": 1271,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統根據選擇指標進行數據統計計算"
+          },
+          {
+            "event_id": 1272,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示統計結果預覽"
+          },
+          {
+            "event_id": 1273,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "教務處人員點擊下載或列印按鈕"
+          },
+          {
+            "event_id": 1274,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統產生統計報告檔案或列印指令"
+          },
+          {
+            "event_id": 1275,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統顯示下載完成訊息或列印預覽，或直接列印"
+          },
+          {
+            "event_id": 1276,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "教務處人員點擊登出按鈕"
+          },
+          {
+            "event_id": 1277,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統清除使用者Session"
+          },
+          {
+            "event_id": 1278,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "系統顯示登出成功訊息並導向登入頁面"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1279,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "使用者輸入使用者名稱和密碼進行登入"
+          },
+          {
+            "event_id": 1280,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證使用者名稱和密碼"
+          },
+          {
+            "event_id": 1281,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示登入成功或失敗訊息，失敗則提示重新輸入"
+          },
+          {
+            "event_id": 1282,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "系統嘗試連接數據庫或執行數據庫操作"
+          },
+          {
+            "event_id": 1283,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統檢查數據庫連線狀態及數據庫操作結果"
+          },
+          {
+            "event_id": 1284,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示數據庫連線成功或失敗訊息，失敗則記錄錯誤日誌並顯示錯誤訊息"
+          },
+          {
+            "event_id": 1285,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "使用者請求存取統計分析功能"
+          },
+          {
+            "event_id": 1286,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統驗證使用者權限"
+          },
+          {
+            "event_id": 1287,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統允許或拒絕存取，拒絕則顯示錯誤訊息"
+          },
+          {
+            "event_id": 1288,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "使用者選擇學期和課程"
+          },
+          {
+            "event_id": 1289,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統查詢數據庫中對應的數據"
+          },
+          {
+            "event_id": 1290,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示數據或提示數據不存在訊息"
+          },
+          {
+            "event_id": 1291,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "使用者發起統計分析請求"
+          },
+          {
+            "event_id": 1292,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統執行統計分析，並監控系統負載"
+          },
+          {
+            "event_id": 1293,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統顯示分析結果或提示系統超載訊息，建議稍後再試"
+          },
+          {
+            "event_id": 1294,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "系統讀取數據庫數據"
+          },
+          {
+            "event_id": 1295,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統驗證數據格式"
+          },
+          {
+            "event_id": 1296,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "系統顯示數據格式正確或錯誤訊息，錯誤則記錄錯誤日誌並顯示錯誤訊息"
+          },
+          {
+            "event_id": 1297,
+            "sequence_no": 19,
+            "type": "Request",
+            "description": "使用者點擊取消按鈕"
+          },
+          {
+            "event_id": 1298,
+            "sequence_no": 20,
+            "type": "Process",
+            "description": "系統處理取消請求"
+          },
+          {
+            "event_id": 1299,
+            "sequence_no": 21,
+            "type": "Response",
+            "description": "系統返回上一步或主頁面"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "use_case_id": 30,
+    "use_case_name": "產生報表",
+    "event_summary": {
+      "正常程序": {
+        "事件列表": [
+          {
+            "event_id": 1300,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "教務處人員登入系統"
+          },
+          {
+            "event_id": 1301,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證教務處人員身份"
+          },
+          {
+            "event_id": 1302,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統顯示主選單"
+          },
+          {
+            "event_id": 1303,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教務處人員選擇報表類型"
+          },
+          {
+            "event_id": 1304,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統根據選擇顯示對應的報表參數設定頁面"
+          },
+          {
+            "event_id": 1305,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統顯示報表參數設定頁面"
+          },
+          {
+            "event_id": 1306,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "教務處人員設定報表參數"
+          },
+          {
+            "event_id": 1307,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統儲存報表參數"
+          },
+          {
+            "event_id": 1308,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統顯示參數設定完成訊息"
+          },
+          {
+            "event_id": 1309,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "教務處人員點擊『產生報表』按鈕"
+          },
+          {
+            "event_id": 1310,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統根據參數產生報表"
+          },
+          {
+            "event_id": 1311,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統顯示報表預覽"
+          },
+          {
+            "event_id": 1312,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "教務處人員選擇儲存報表"
+          },
+          {
+            "event_id": 1313,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統準備報表下載"
+          },
+          {
+            "event_id": 1314,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統提供報表下載選項"
+          },
+          {
+            "event_id": 1315,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "教務處人員選擇下載格式並下載"
+          },
+          {
+            "event_id": 1316,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統下載報表"
+          },
+          {
+            "event_id": 1317,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "系統顯示下載完成訊息或下載檔案"
+          }
+        ]
+      },
+      "例外程序": {
+        "事件列表": [
+          {
+            "event_id": 1318,
+            "sequence_no": 1,
+            "type": "Request",
+            "description": "使用者輸入使用者名稱及密碼進行系統登入"
+          },
+          {
+            "event_id": 1319,
+            "sequence_no": 2,
+            "type": "Process",
+            "description": "系統驗證使用者名稱及密碼"
+          },
+          {
+            "event_id": 1320,
+            "sequence_no": 3,
+            "type": "Response",
+            "description": "系統回饋登入成功或顯示使用者名稱或密碼錯誤訊息"
+          },
+          {
+            "event_id": 1321,
+            "sequence_no": 4,
+            "type": "Request",
+            "description": "教務處人員嘗試產生特定報表"
+          },
+          {
+            "event_id": 1322,
+            "sequence_no": 5,
+            "type": "Process",
+            "description": "系統檢查教務處人員權限"
+          },
+          {
+            "event_id": 1323,
+            "sequence_no": 6,
+            "type": "Response",
+            "description": "系統回饋權限不足錯誤訊息"
+          },
+          {
+            "event_id": 1324,
+            "sequence_no": 7,
+            "type": "Request",
+            "description": "使用者輸入報表參數"
+          },
+          {
+            "event_id": 1325,
+            "sequence_no": 8,
+            "type": "Process",
+            "description": "系統驗證報表參數格式及有效性"
+          },
+          {
+            "event_id": 1326,
+            "sequence_no": 9,
+            "type": "Response",
+            "description": "系統回饋參數正確或顯示參數錯誤訊息及正確輸入方式"
+          },
+          {
+            "event_id": 1327,
+            "sequence_no": 10,
+            "type": "Request",
+            "description": "使用者請求產生報表"
+          },
+          {
+            "event_id": 1328,
+            "sequence_no": 11,
+            "type": "Process",
+            "description": "系統嘗試產生報表"
+          },
+          {
+            "event_id": 1329,
+            "sequence_no": 12,
+            "type": "Response",
+            "description": "系統回饋報表產生成功或顯示系統錯誤訊息並記錄錯誤日誌，通知系統管理員"
+          },
+          {
+            "event_id": 1330,
+            "sequence_no": 13,
+            "type": "Request",
+            "description": "系統嘗試連接資料庫"
+          },
+          {
+            "event_id": 1331,
+            "sequence_no": 14,
+            "type": "Process",
+            "description": "系統檢查資料庫連線狀態"
+          },
+          {
+            "event_id": 1332,
+            "sequence_no": 15,
+            "type": "Response",
+            "description": "系統回饋資料庫連線成功或顯示資料庫連線錯誤訊息，通知系統管理員"
+          },
+          {
+            "event_id": 1333,
+            "sequence_no": 16,
+            "type": "Request",
+            "description": "系統嘗試產生報表"
+          },
+          {
+            "event_id": 1334,
+            "sequence_no": 17,
+            "type": "Process",
+            "description": "系統處理報表產生流程"
+          },
+          {
+            "event_id": 1335,
+            "sequence_no": 18,
+            "type": "Response",
+            "description": "系統回饋報表產生成功或顯示報表產生失敗訊息，記錄錯誤日誌並通知系統管理員"
+          },
+          {
+            "event_id": 1336,
+            "sequence_no": 19,
+            "type": "Request",
+            "description": "使用者嘗試下載報表"
+          },
+          {
+            "event_id": 1337,
+            "sequence_no": 20,
+            "type": "Process",
+            "description": "系統處理報表下載請求"
+          },
+          {
+            "event_id": 1338,
+            "sequence_no": 21,
+            "type": "Response",
+            "description": "系統回饋報表下載成功或顯示報表下載失敗訊息，建議使用者重新嘗試或聯繫系統管理員"
+          }
+        ]
+      }
+    }
+  }
+]

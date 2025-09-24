@@ -1,0 +1,91 @@
+sequenceDiagram
+    actor Teacher
+    participant LoginUI
+    participant AuthenticationController
+    participant CourseController
+    participant CourseListUI
+    participant DownloadUI
+    participant FileGenerator
+    participant ErrorLogger
+
+    Teacher->>LoginUI: username, password
+    LoginUI->>AuthenticationController: authenticate(username, password)
+    alt Authentication successful
+        AuthenticationController-->>LoginUI: success
+        LoginUI->>CourseController: getCourseList(Teacher)
+        CourseController->>CourseController: getCourseList(Teacher)
+        CourseController-->>LoginUI: Course[]
+        LoginUI->>CourseListUI: displayCourseList(Course[])
+    else Authentication failed
+        AuthenticationController-->>LoginUI: failure
+        LoginUI->>LoginUI: displayError(message)
+    end
+
+    Teacher->>CourseListUI: selectCourse(courseId)
+    CourseListUI->>CourseController: getStudentListByCourseId(courseId)
+    alt Course exists
+        CourseController->>CourseController: checkCourseExistence(courseId)
+        CourseController-->>CourseListUI: Student[]
+        CourseListUI->>CourseListUI: displayStudentList(Student[])
+    else Course does not exist
+        CourseController-->>CourseListUI: Course not found
+        CourseListUI->>CourseListUI: displayError(message)
+    end
+
+    Teacher->>CourseListUI: viewStudentList
+    CourseListUI->>CourseController: getStudentListByCourseId(courseId)
+    alt Students exist
+        CourseController-->>CourseListUI: Student[]
+        CourseListUI->>CourseListUI: displayStudentList(Student[])
+    else No students in course
+        CourseController-->>CourseListUI: No students found
+        CourseListUI->>CourseListUI: displayMessage(message)
+    end
+
+    Teacher->>DownloadUI: fileFormat
+    DownloadUI->>FileGenerator: generateFile(Student[], fileFormat)
+    alt File generation successful
+        FileGenerator-->>DownloadUI: downloadLink
+        DownloadUI->>DownloadUI: displayDownloadLink(link)
+    else File generation failed
+        FileGenerator->>ErrorLogger: logError(message)
+        ErrorLogger-->>FileGenerator: logged
+        FileGenerator-->>DownloadUI: failure
+        DownloadUI->>DownloadUI: displayDownloadFail(message)
+    end
+
+    Teacher->>AuthenticationController: logout
+    AuthenticationController->>AuthenticationController: logout()
+    AuthenticationController-->>LoginUI: logout
+    LoginUI->>LoginUI: displayLoginScreen
+
+
+    Teacher->>CourseController: getStudentListByCourseId(courseId)
+    alt System error
+        CourseController->>ErrorLogger: logError(message)
+        ErrorLogger-->>CourseController: logged
+        CourseController-->>CourseListUI: System error
+        CourseListUI->>CourseListUI: displayError(message)
+    else Permission check
+        CourseController->>CourseController: checkTeacherPermission(Teacher, courseId)
+        alt Permission insufficient
+            CourseController-->>CourseListUI: Permission denied
+            CourseListUI->>CourseListUI: displayError(message)
+        else Permission sufficient
+            CourseController->>CourseController: getStudentListByCourseId(courseId)
+            CourseController-->>CourseListUI: Student[]
+            CourseListUI->>CourseListUI: displayStudentList(Student[])
+        end
+    end
+
+    Teacher->>DownloadUI: downloadStudentList
+    DownloadUI->>FileGenerator: generateFile(Student[], fileFormat)
+    alt Download successful
+        FileGenerator-->>DownloadUI: downloadLink
+        DownloadUI->>DownloadUI: displayDownloadSuccess()
+    else Download failed
+        FileGenerator->>ErrorLogger: logError(message)
+        ErrorLogger-->>FileGenerator: logged
+        FileGenerator-->>DownloadUI: failure
+        DownloadUI->>DownloadUI: displayDownloadFail(message)
+    end

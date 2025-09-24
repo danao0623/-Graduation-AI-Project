@@ -1,0 +1,8 @@
+classDiagram
+LoginUI --> AuthenticationController
+AuthenticationController --> ErrorHandler
+AuthorizationUI --> PermissionController
+PermissionController --> Role
+PermissionController --> Permission
+PermissionController --> RolePermission
+AuthorizationUI --> ErrorHandler

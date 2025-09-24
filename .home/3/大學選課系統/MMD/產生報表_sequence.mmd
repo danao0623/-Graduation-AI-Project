@@ -1,0 +1,77 @@
+sequenceDiagram
+    actor User
+    participant LoginScreen
+    participant AuthenticationController
+    participant MainMenu
+    participant ReportParameterScreen
+    participant ReportGenerator
+    participant ReportPreview
+    participant DownloadOption
+    participant ReportDownloader
+    participant DownloadResult
+    participant Report
+    participant ReportParameter
+    participant SystemLog
+
+    User->>LoginScreen: login(username, password)
+    LoginScreen->>AuthenticationController: authenticate(username, password)
+    activate AuthenticationController
+    alt Authentication successful
+        AuthenticationController-->>LoginScreen: success
+        LoginScreen->>MainMenu: displayMenu()
+    else Authentication failed
+        AuthenticationController-->>LoginScreen: failure
+        LoginScreen->>User: displayError("Invalid username or password")
+    end
+    deactivate AuthenticationController
+
+    User->>MainMenu: selectReportType(reportType)
+    MainMenu->>ReportParameterScreen: displayParameters(reportType)
+    User->>ReportParameterScreen: setParameters(parameters)
+    ReportParameterScreen->>ReportGenerator: generateReport(parameters)
+    activate ReportGenerator
+    alt Report generation successful
+        ReportGenerator->>ReportPreview: displayPreview(reportData)
+        User->>ReportPreview: saveReport()
+        ReportPreview->>ReportDownloader: prepareDownload(reportData)
+        activate ReportDownloader
+        ReportDownloader->>DownloadOption: displayDownloadOptions(formats)
+        User->>DownloadOption: selectFormat(format)
+        DownloadOption->>ReportDownloader: downloadReport(filePath, format)
+        ReportDownloader->>DownloadResult: displayDownloadLink(downloadLink)
+        deactivate ReportDownloader
+        DownloadResult->>User: showDownloadLink(downloadLink)
+    else Report generation failed
+        ReportGenerator->>SystemLog: logError("Report generation failed")
+        ReportGenerator->>User: displayError("Report generation failed")
+    end
+    deactivate ReportGenerator
+
+    loop Parameter validation
+        User->>ReportParameterScreen: inputParameter(parameter)
+        ReportParameterScreen->>ReportGenerator: validateParameter(parameter)
+        alt Parameter valid
+            ReportGenerator-->>ReportParameterScreen: valid
+        else Parameter invalid
+            ReportGenerator-->>ReportParameterScreen: invalid
+            ReportParameterScreen->>User: displayError("Invalid parameter")
+        end
+    end
+
+    alt User has permission
+        User->>ReportGenerator: generateReport(reportType, parameters)
+    else User does not have permission
+        ReportGenerator->>User: displayError("Permission denied")
+    end
+
+    alt Database connection successful
+        Report->>ReportGenerator: getReportData(parameters)
+    else Database connection failed
+        SystemLog->>User: displayError("Database connection failed")
+    end
+
+    alt Report download successful
+        ReportDownloader->>User: downloadSuccess()
+    else Report download failed
+        ReportDownloader->>User: downloadFailure()
+    end

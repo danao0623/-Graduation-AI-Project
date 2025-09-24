@@ -1,0 +1,96 @@
+sequenceDiagram
+    actor User
+    participant LoginScreen
+    participant AuthenticationController
+    participant CourseManagementScreen
+    participant CourseManagementController
+    participant Course
+
+    User->>LoginScreen: login(username, password)
+    LoginScreen->>AuthenticationController: authenticate(username, password)
+    alt Authentication successful
+        AuthenticationController-->>LoginScreen: success
+        LoginScreen->>CourseManagementScreen: displayCourseList()
+        CourseManagementController->>CourseManagementController: loadCourseList()
+        CourseManagementController-->>CourseManagementScreen: courseList
+        CourseManagementScreen->>User: displayCourseList(courseList)
+        User->>CourseManagementScreen: selectCourse(courseId)
+        CourseManagementScreen->>CourseManagementController: getCourseDetails(courseId)
+        CourseManagementController->>Course: getCourseDetails(courseId)
+        Course-->>CourseManagementController: courseDetails
+        CourseManagementController-->>CourseManagementScreen: courseDetails
+        CourseManagementScreen->>User: displayCourseDetails(courseDetails)
+        User->>CourseManagementScreen: updateCourseInfo(updatedCourseInfo)
+        CourseManagementScreen->>CourseManagementController: validateCourseInfo(updatedCourseInfo)
+        alt Validation successful
+            CourseManagementController-->>CourseManagementScreen: success
+            User->>CourseManagementScreen: saveButtonClicked()
+            CourseManagementScreen->>CourseManagementController: saveCourseChanges(updatedCourseInfo)
+            CourseManagementController->>Course: saveCourseChanges(updatedCourseInfo)
+            Course-->>CourseManagementController: success
+            CourseManagementController->>CourseManagementScreen: success
+            CourseManagementController->>CourseManagementController: loadCourseList()
+            CourseManagementController-->>CourseManagementScreen: courseList
+            CourseManagementScreen->>User: displaySuccessMessage("Course updated successfully"), displayCourseList(courseList)
+        else Validation failed
+            CourseManagementController-->>CourseManagementScreen: errorMessage
+            CourseManagementScreen->>User: displayErrorMessage(errorMessage)
+        end
+    else Authentication failed
+        AuthenticationController-->>LoginScreen: error
+        LoginScreen->>User: displayErrorMessage("Invalid username or password")
+    end
+
+    alt Course not found
+        User->>CourseManagementScreen: selectCourse(courseId)
+        CourseManagementScreen->>CourseManagementController: getCourseDetails(courseId)
+        CourseManagementController->>Course: getCourseDetails(courseId)
+        Course-->>CourseManagementController: null
+        CourseManagementController-->>CourseManagementScreen: courseNotFound
+        CourseManagementScreen->>User: displayErrorMessage("Course not found")
+    end
+
+    alt Invalid time format
+        User->>CourseManagementScreen: updateCourseInfo(updatedCourseInfo)
+        CourseManagementScreen->>CourseManagementController: validateCourseInfo(updatedCourseInfo)
+        CourseManagementController-->>CourseManagementScreen: invalidTimeFormat
+        CourseManagementScreen->>User: displayErrorMessage("Invalid time format")
+    end
+
+    alt Location not found
+        User->>CourseManagementScreen: updateCourseInfo(updatedCourseInfo)
+        CourseManagementScreen->>CourseManagementController: validateCourseInfo(updatedCourseInfo)
+        CourseManagementController-->>CourseManagementScreen: locationNotFound
+        CourseManagementScreen->>User: displayErrorMessage("Location not found")
+    end
+
+    alt Teacher not found
+        User->>CourseManagementScreen: updateCourseInfo(updatedCourseInfo)
+        CourseManagementScreen->>CourseManagementController: validateCourseInfo(updatedCourseInfo)
+        CourseManagementController-->>CourseManagementScreen: teacherNotFound
+        CourseManagementScreen->>User: displayErrorMessage("Teacher not found")
+    end
+
+    alt Missing required fields
+        User->>CourseManagementScreen: updateCourseInfo(updatedCourseInfo)
+        CourseManagementScreen->>CourseManagementController: validateCourseInfo(updatedCourseInfo)
+        CourseManagementController-->>CourseManagementScreen: missingFields
+        CourseManagementScreen->>User: displayErrorMessage("Please fill in all required fields")
+    end
+
+    alt Insufficient permissions
+        User->>CourseManagementScreen: updateCourseInfo(updatedCourseInfo)
+        CourseManagementScreen->>CourseManagementController: validateCourseInfo(updatedCourseInfo)
+        CourseManagementController-->>CourseManagementScreen: insufficientPermissions
+        CourseManagementScreen->>User: displayErrorMessage("You do not have permission to modify this course")
+    end
+
+    alt Server error
+        User->>CourseManagementScreen: updateCourseInfo(updatedCourseInfo)
+        CourseManagementScreen->>CourseManagementController: saveCourseChanges(updatedCourseInfo)
+        CourseManagementController->>Course: saveCourseChanges(updatedCourseInfo)
+        Course-->>CourseManagementController: error
+        CourseManagementController->>CourseManagementController: handleError(error)
+        CourseManagementController-->>CourseManagementScreen: serverError
+        CourseManagementScreen->>User: displayErrorMessage("An error occurred. Please contact the administrator.")
+    end

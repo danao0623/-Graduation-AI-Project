@@ -1,0 +1,54 @@
+sequenceDiagram
+    actor Admin
+    participant System
+    participant Student
+
+    Admin->>System: Login
+    System-->>Admin: Show main screen or course approval page
+    Admin->>System: Select pending course application
+    System->>System: Read selected student course application data
+    System-->>Admin: Show student's course information
+    Admin->>System: Approve course application
+    alt Course application has no conflicts
+        System->>System: Update course record status to "Approved"
+        System-->>Admin: Show approval success message
+        System->>System: Send notification to student
+        System->>System: Record audit result and related information
+    else Course application has conflicts
+        System->>System: Detect time conflict
+        System-->>Admin: Show time conflict message
+    end
+    alt Student course application
+        Student->>System: Submit course application
+        System->>System: Check course application
+        alt Course application is valid
+            System-->>Student: Show course application result
+        else Course application is invalid
+            System-->>Student: Show error message
+        end
+    else System error
+        System->>System: Record error log and notify administrator
+        System-->>Admin: Show error message
+    end
+    alt Course is full
+        Student->>System: Submit course application
+        System->>System: Detect course is full
+        System-->>Student: Show course is full message
+        Admin->>System: Reject full course application
+        System->>System: Update course status
+        System->>System: Notify student
+        System-->>Admin: Show update result
+    end
+    alt System timeout
+        System->>System: Judge timeout
+        System-->>Admin: Show timeout message
+    end
+    alt Student data not found
+        System->>System: Check student data
+        System-->>Admin: Show error message
+    end
+    alt Admin lacks permission
+        Admin->>System: Approve course application
+        System->>System: Verify user permission
+        System-->>Admin: Show insufficient permission message
+    end

@@ -1,0 +1,66 @@
+sequenceDiagram
+    actor Teacher
+    participant LoginUI
+    participant AuthenticationController
+    participant CourseListUI
+    participant CourseController
+    participant CourseDetailUI
+
+    Teacher->>LoginUI: getUsername(), getPassword()
+    LoginUI->>AuthenticationController: verifyTeacherIdentity(teacherID)
+    alt Authentication successful
+        AuthenticationController-->>LoginUI: true
+        LoginUI->>CourseListUI: displayCourses(courses)
+        CourseListUI->>CourseController: getCoursesByTeacherID(teacherID)
+        CourseController->>CourseListUI: courses
+        alt Courses exist
+            CourseListUI->>Teacher: displayCourses(courses)
+            Teacher->>CourseListUI: getSelectedCourse()
+            CourseListUI->>CourseController: getCourseDetail(courseID)
+            CourseController->>CourseDetailUI: displayCourseDetail(course)
+            CourseDetailUI->>Teacher: displayCourseDetail(course)
+            Note right of CourseDetailUI: 顯示課程詳細資訊(課程名稱、時間、地點、學生名單、教材)
+        else No courses found
+            CourseController-->>CourseListUI: []
+            CourseListUI->>Teacher: displayOperationResult("目前未教授任何課程")
+        end
+        
+        loop Teacher interacts with course details
+            Teacher->>CourseDetailUI:  Request operation (view, print, download)
+            CourseDetailUI->>CourseController: handleOperationRequest(operationType, courseID)
+            alt Operation successful
+                CourseController-->>CourseDetailUI: success message or file
+                CourseDetailUI->>Teacher: displayOperationResult("操作成功") or displayDownloadFile(file)
+            else Operation failed
+                CourseController-->>CourseDetailUI: errorMessage
+                CourseDetailUI->>Teacher: displayErrorMessage(errorMessage)
+            end
+        end
+    else Authentication failed
+        AuthenticationController-->>LoginUI: false
+        LoginUI->>Teacher: displayErrorMessage("帳號密碼錯誤，請檢查後重新輸入")
+    end
+
+    alt Database error
+        CourseController->>CourseController: handleDatabaseError()
+        CourseController-->>CourseListUI: errorMessage
+        CourseListUI->>Teacher: displayErrorMessage("系統發生錯誤，請稍後再試或聯繫系統管理員")
+    end
+
+    alt Network error
+        CourseController->>CourseController: handleNetworkError()
+        CourseController-->>CourseListUI: errorMessage
+        CourseListUI->>Teacher: displayErrorMessage("網路連線異常，請檢查網路連線")
+    end
+
+    alt System error during verification
+        AuthenticationController->>AuthenticationController: handleSystemError()
+        AuthenticationController-->>LoginUI: errorMessage
+        LoginUI->>Teacher: displayErrorMessage("系統驗證失敗，請聯繫系統管理員")
+    end
+
+    alt Course not found
+        CourseController->>CourseController: handleCourseNotFound()
+        CourseController-->>CourseListUI: errorMessage
+        CourseListUI->>Teacher: displayErrorMessage("課程資訊可能已刪除或不存在")
+    end

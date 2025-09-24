@@ -1,0 +1,1595 @@
+[
+  {
+    "使用案例名稱": "選課",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getUsername(): String",
+          "getPassword(): String",
+          "displayLoginSuccess(): void",
+          "displayLoginFailure(): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseCatalogUI",
+        "屬性": [
+          "courses: List<Course>"
+        ],
+        "方法": [
+          "displayCourseCatalog(courses: List<Course>): void",
+          "getCourseSelection(): Course"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "SelectionResultUI",
+        "屬性": [
+          "message: String"
+        ],
+        "方法": [
+          "displaySelectionResult(message: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "StudentCourseListUI",
+        "屬性": [
+          "courses: List<Course>"
+        ],
+        "方法": [
+          "displayCourseList(courses: List<Course>): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "ErrorUI",
+        "屬性": [
+          "errorMessage: String"
+        ],
+        "方法": [
+          "displayError(errorMessage: String): void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          ":"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Control",
+        "名稱": "CourseSelectionController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "checkCourseAvailability(course: Course): Boolean"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "CourseCatalogController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "getCourseCatalog(): List<Course>"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Student",
+        "屬性": [
+          "studentID: String",
+          "username: String",
+          "password: String",
+          "enrolledCourses: List<Course>"
+        ],
+        "方法": [
+          "getStudentID(): String",
+          "getUsername(): String",
+          "getPassword(): String",
+          "getEnrolledCourses(): List<Course>",
+          "addCourse(course: Course): void",
+          "removeCourse(course: Course): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseID: String",
+          "courseName: String",
+          "instructor: String",
+          "time: String",
+          "location: String",
+          "credits: Integer",
+          "capacity: Integer"
+        ],
+        "方法": [
+          "getCourseID(): String",
+          "getCourseName(): String",
+          "getInstructor(): String",
+          "getTime(): String",
+          "getLocation(): String",
+          "getCredits(): Integer",
+          "getCapacity(): Integer",
+          "isFull(): Boolean"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "SystemLog",
+        "屬性": [
+          "logID: Integer",
+          "timestamp: Date",
+          "message: String"
+        ],
+        "方法": [
+          "logError(message: String): void"
+        ]
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "退課",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getUsername(): String",
+          "getPassword(): String",
+          "displayLoginSuccess(): void",
+          "displayLoginError(): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseSelectionUI",
+        "屬性": [
+          "courseList: List<Course>",
+          "selectedCourse: Course"
+        ],
+        "方法": [
+          "displayCourseList(courses: List<Course>): void",
+          "getSelectedCourse(): Course",
+          "displayConfirmationWindow(course: Course): void",
+          "displaySuccessMessage(): void",
+          "displayErrorMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "DropCourseConfirmationUI",
+        "屬性": [
+          "courseName: String",
+          "credits: int"
+        ],
+        "方法": [
+          "getConfirmation(): boolean"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "SystemLog",
+        "屬性": [
+          "logID: int",
+          "timestamp: Date",
+          "event: String",
+          "studentID: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Student",
+        "屬性": [
+          "studentID: String",
+          "username: String",
+          "password: String",
+          "enrolledCourses: List<Course>"
+        ],
+        "方法": [
+          "getEnrolledCourses(): List<Course>",
+          "updateEnrolledCourses(courses: List<Course>): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseID: String",
+          "courseName: String",
+          "credits: int"
+        ],
+        "方法": [
+          "getCourseName(): String",
+          "getCredits(): int"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          "student: Student"
+        ],
+        "方法": [
+          "checkDropDeadline(courseID: String): boolean"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "DropCourseController",
+        "屬性": [
+          "student: Student",
+          "selectedCourse: Course"
+        ],
+        "方法": []
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "查詢課表",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getUsername(): String",
+          "getPassword(): String",
+          "displayLoginFailure(): Void",
+          "displaySuccess():Void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseTableUI",
+        "屬性": [
+          "courseTable: String"
+        ],
+        "方法": [
+          "displayCourseTable(courseTable: String): Void",
+          "displayErrorMessage(message: String): Void",
+          "displayNoCourseMessage():Void",
+          "displayNetworkErrorMessage():Void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          "isAuthenticated: Boolean"
+        ],
+        "方法": [
+          "handleAuthenticationFailure(): Void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "CourseTableController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "requestCourseTable(studentId: String): String",
+          "handleCourseTableRetrievalFailure(): String",
+          "checkStudentCourseSelection(studentId:String):Boolean",
+          "checkNetworkConnection(): Boolean"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Student",
+        "屬性": [
+          "studentId: String",
+          "username: String",
+          "password: String",
+          "enrolledCourses: List<Course>"
+        ],
+        "方法": [
+          "getEnrolledCourses(): List<Course>"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseId: String",
+          "courseName: String",
+          "time: String",
+          "location: String",
+          "teacher: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "CourseSchedule",
+        "屬性": [
+          "courseId: String",
+          "time: String",
+          "location: String",
+          "teacher: String"
+        ],
+        "方法": []
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "新增課程",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginScreen",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getUsername(): String",
+          "getPassword(): String",
+          "displaySuccessMessage(): void",
+          "displayErrorMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseAddForm",
+        "屬性": [
+          "courseName: String",
+          "teacherName: String",
+          "time: String",
+          "location: String",
+          "credits: Integer"
+        ],
+        "方法": [
+          "getCourseName(): String",
+          "getTeacherName(): String",
+          "getTime(): String",
+          "getLocation(): String",
+          "getCredits(): Integer",
+          "displayErrorMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "CourseAddController",
+        "屬性": [
+          "course: Course"
+        ],
+        "方法": [
+          "validateCourseData(course: Course): Boolean",
+          "saveCourse(course: Course): Boolean",
+          "checkCourseNameExists(courseName: String): Boolean",
+          "checkTeacherExists(teacherName: String): Boolean",
+          "checkTimeConflict(time: String): Boolean",
+          "handleError(exception: Exception): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseID: Integer",
+          "courseName: String",
+          "teacherName: String",
+          "time: String",
+          "location: String",
+          "credits: Integer"
+        ],
+        "方法": [
+          "setCourseName(courseName: String): void",
+          "setTeacherName(teacherName: String): void",
+          "setTime(time: String): void",
+          "setLocation(location: String): void",
+          "setCredits(credits: Integer): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "User",
+        "屬性": [
+          "userID: Integer",
+          "username: String",
+          "password: String",
+          "role: String"
+        ],
+        "方法": [
+          "verifyPassword(password: String): Boolean"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationService",
+        "屬性": [
+          "user: User"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseListScreen",
+        "屬性": [
+          "courses: List<Course>"
+        ],
+        "方法": [
+          "displayCourses(courses: List<Course>): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "ErrorMessage",
+        "屬性": [
+          "message: String"
+        ],
+        "方法": [
+          "displayMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "SystemLog",
+        "屬性": [
+          "logID: Integer",
+          "timestamp: Datetime",
+          "message: String"
+        ],
+        "方法": [
+          "logError(message: String): void"
+        ]
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "修改課程資訊",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginScreen",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "display(): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseManagementScreen",
+        "屬性": [
+          "courseList: List<Course>"
+        ],
+        "方法": [
+          "displayCourseList(courseList: List<Course>): void",
+          "displayCourseDetails(course: Course): void",
+          "displaySuccessMessage(message: String): void",
+          "displayErrorMessage(message: String): void",
+          "getCourseSelection(): Course",
+          "getUpdatedCourseInfo(): Course",
+          "saveButtonClicked(): void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          "currentUser: User"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Control",
+        "名稱": "CourseManagementController",
+        "屬性": [
+          "selectedCourse: Course"
+        ],
+        "方法": [
+          "loadCourseList(): List<Course>",
+          "getCourseDetails(courseId: Integer): Course",
+          "validateCourseInfo(course: Course): Boolean",
+          "saveCourseChanges(course: Course): Boolean",
+          "handleError(error: Exception): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseId: Integer",
+          "courseName: String",
+          "courseTime: String",
+          "courseLocation: String",
+          "courseTeacher: String",
+          "courseDescription: String"
+        ],
+        "方法": [
+          "setCourseName(name: String): void",
+          "setCourseTime(time: String): void",
+          "setCourseLocation(location: String): void",
+          "setCourseTeacher(teacher: String): void",
+          "setCourseDescription(description: String): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "User",
+        "屬性": [
+          "userId: Integer",
+          "username: String",
+          "password: String",
+          "role: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Location",
+        "屬性": [
+          "locationId: Integer",
+          "locationName: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Teacher",
+        "屬性": [
+          "teacherId: Integer",
+          "teacherName: String"
+        ],
+        "方法": []
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "核准學生選課",
+    "物件結構": []
+  },
+  {
+    "使用案例名稱": "查看授課資訊",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getUsername(): String",
+          "getPassword(): String",
+          "displayErrorMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseListUI",
+        "屬性": [
+          "courses: List<Course>"
+        ],
+        "方法": [
+          "displayCourses(courses: List<Course>): void",
+          "getSelectedCourse(): Course",
+          "displayOperationResult(result: String): void",
+          "displayDownloadFile(file: File): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseDetailUI",
+        "屬性": [
+          "course: Course"
+        ],
+        "方法": [
+          "displayCourseDetail(course: Course): void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          "user: Teacher"
+        ],
+        "方法": [
+          "verifyTeacherIdentity(teacherID: int): Boolean"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "CourseController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "getCoursesByTeacherID(teacherID: int): List<Course>",
+          "getCourseDetail(courseID: int): Course",
+          "handleDatabaseError(): String",
+          "handleNetworkError(): String"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Teacher",
+        "屬性": [
+          "teacherID: int",
+          "username: String",
+          "password: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseID: int",
+          "courseName: String",
+          "time: String",
+          "location: String",
+          "studentList: List<Student>",
+          "materials: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Student",
+        "屬性": [
+          "studentID: int",
+          "studentName: String"
+        ],
+        "方法": []
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "管理學生名單",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getUsername(): String",
+          "getPassword(): String",
+          "displayMessage(message: String): void",
+          "displayCourseList(courses: Course[]): void",
+          "displayError(message: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "DownloadUI",
+        "屬性": [
+          "fileFormat: String"
+        ],
+        "方法": [
+          "getFileFormat(): String",
+          "displayDownloadLink(link: String): void",
+          "displayDownloadSuccess(): void",
+          "displayDownloadFail(message: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseListUI",
+        "屬性": [
+          "courses: Course[]"
+        ],
+        "方法": [
+          "displayStudentList(students: Student[]): void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          "loggedInTeacher: Teacher"
+        ],
+        "方法": [
+          "logout(): void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "CourseController",
+        "屬性": [
+          "selectedCourse: Course"
+        ],
+        "方法": [
+          "getCourseList(teacher: Teacher): Course[]",
+          "getStudentListByCourseId(courseId: Integer): Student[]",
+          "checkCourseExistence(courseId: Integer): Boolean"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "FileGenerator",
+        "屬性": [],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Teacher",
+        "屬性": [
+          "teacherId: Integer",
+          "username: String",
+          "password: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseId: Integer",
+          "courseName: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Student",
+        "屬性": [
+          "studentId: Integer",
+          "studentName: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Control",
+        "名稱": "ErrorLogger",
+        "屬性": [],
+        "方法": [
+          "logError(message: String): void"
+        ]
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "輸入成績",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getUsername(): String",
+          "getPassword(): String",
+          "displayLoginSuccess(): void",
+          "displayLoginFailure(): void",
+          "displayCourseList(courses: Course[]): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseSelectionUI",
+        "屬性": [
+          "selectedCourse: Course"
+        ],
+        "方法": [
+          "displayCourseList(courses: Course[]): void",
+          "getSelectedCourse(): Course"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "StudentListUI",
+        "屬性": [
+          "students: Student[]"
+        ],
+        "方法": [
+          "displayStudentList(students: Student[]): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "GradeInputUI",
+        "屬性": [
+          "studentID: String",
+          "grade: Integer"
+        ],
+        "方法": [
+          "getStudentID(): String",
+          "getGrade(): Integer",
+          "displayGradeInputResult(message: String): void",
+          "displayError(message:String):void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "GradeInputResultUI",
+        "屬性": [
+          "message: String"
+        ],
+        "方法": [
+          "displayMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "checkCourseExists(courseID: String): Boolean",
+          "checkGradeFormat(grade: String): Boolean"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "GradeInputController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "saveGrades(grades: Grade[]): Boolean",
+          "handleSystemError(): void",
+          "handleNetworkError(): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Teacher",
+        "屬性": [
+          "teacherID: String",
+          "username: String",
+          "password: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseID: String",
+          "courseName: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Student",
+        "屬性": [
+          "studentID: String",
+          "studentName: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Grade",
+        "屬性": [
+          "studentID: String",
+          "courseID: String",
+          "grade: Integer"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "SystemLog",
+        "屬性": [
+          "logID: Integer",
+          "timestamp: Datetime",
+          "message: String"
+        ],
+        "方法": []
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "系統維護",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getLoginInfo(): String",
+          "displayLoginResult(result: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "MaintenanceMenuUI",
+        "屬性": [
+          "taskTypes: List<String>"
+        ],
+        "方法": [
+          "displayMaintenanceMenu(): void",
+          "getTaskTypeSelection(): String",
+          "displaySelectedTask(task: String): void",
+          "displayTaskResult(result: String): void",
+          "displayProgress(progress: int): void",
+          "displayLogoutMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "SystemLog",
+        "屬性": [
+          "logID: Integer",
+          "timestamp: DateTime",
+          "event: String",
+          "details: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "User",
+        "屬性": [
+          "userID: Integer",
+          "username: String",
+          "password: String",
+          "roles: List<String>"
+        ],
+        "方法": [
+          "authenticate(password: String): Boolean"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "MaintenanceTask",
+        "屬性": [
+          "taskID: Integer",
+          "taskType: String",
+          "parameters: String",
+          "script: String",
+          "status: String"
+        ],
+        "方法": [
+          "execute(): String"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "SystemResource",
+        "屬性": [
+          "resourceID: Integer",
+          "resourceType: String",
+          "usage: Integer"
+        ],
+        "方法": [
+          "monitor(): Integer"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          "user: User"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Control",
+        "名稱": "MaintenanceController",
+        "屬性": [
+          "currentTask: MaintenanceTask"
+        ],
+        "方法": [
+          "selectTaskType(taskType: String): void",
+          "prepareTask(taskType: String): MaintenanceTask",
+          "executeTask(task: MaintenanceTask): String",
+          "monitorTaskExecution(task: MaintenanceTask): int",
+          "logout(): void",
+          "backupDatabase(): String",
+          "updateSystem(): String",
+          "deployCode(): String",
+          "monitorSystemResources(): Integer"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Database",
+        "屬性": [
+          "databaseName: String"
+        ],
+        "方法": [
+          "backup(): String"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "SystemUpdate",
+        "屬性": [
+          "updateID: Integer",
+          "version: String",
+          "url: String"
+        ],
+        "方法": [
+          "downloadAndInstall(): String"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "CodeDeployment",
+        "屬性": [
+          "deploymentID: Integer",
+          "codeVersion: String",
+          "path: String"
+        ],
+        "方法": [
+          "deploy(): String"
+        ]
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "使用者管理",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "UserManagementUI",
+        "屬性": [
+          "userList: List<User>"
+        ],
+        "方法": [
+          "showAddUserInterface(): void",
+          "showModifyUserInterface(user: User): void",
+          "showDeleteUserInterface(user: User): void",
+          "refreshUserList(): void",
+          "displayMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "validateUserInformation(user: User): Boolean",
+          "validatePermissions(operation: String): Boolean"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "UserManagementController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "addUser(user: User): Boolean",
+          "modifyUser(user: User): Boolean",
+          "deleteUser(user: User): Boolean"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "User",
+        "屬性": [
+          "userId: Integer",
+          "username: String",
+          "password: String",
+          "otherInformation: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "ErrorLog",
+        "屬性": [
+          "logId: Integer",
+          "timestamp: Datetime",
+          "errorMessage: String"
+        ],
+        "方法": []
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "權限設定",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getUsername(): String",
+          "getPassword(): String",
+          "displayMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "AuthorizationUI",
+        "屬性": [
+          "roleList: List<String>",
+          "permissionList: List<String>"
+        ],
+        "方法": [
+          "getRole(): String",
+          "getPermissions(): List<String>",
+          "displayPermissions(permissions: List<String>): void",
+          "displaySummary(summary: String): void",
+          "displayMessage(message: String): void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "checkAuthorization(username: String): Boolean"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "PermissionController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "loadPermissions(role: String): List<String>",
+          "checkRoleExists(role: String): Boolean",
+          "checkPermissionExists(permission: String): Boolean"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Role",
+        "屬性": [
+          "roleID: Integer",
+          "roleName: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Permission",
+        "屬性": [
+          "permissionID: Integer",
+          "permissionName: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "RolePermission",
+        "屬性": [
+          "roleID: Integer",
+          "permissionID: Integer"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Control",
+        "名稱": "ErrorHandler",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "handleAuthenticationError(): void",
+          "handleAuthorizationError(): void",
+          "handleDatabaseError(): void",
+          "logError(message: String): void"
+        ]
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "查看全校課程資訊",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginUI",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": [
+          "getLoginInfo(): Dictionary",
+          "displayLoginResult(result: Boolean): Void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "CourseListUI",
+        "屬性": [
+          "filterCriteria: Dictionary",
+          "selectedCourseID: Integer"
+        ],
+        "方法": [
+          "displayCourseList(courses: List): Void",
+          "displayCourseDetail(course: Course): Void",
+          "displayExportResult(url: String): Void",
+          "displayErrorMessage(message: String): Void",
+          "getFilterCriteria(): Dictionary",
+          "getSelectedCourseID(): Integer"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          "currentUser: User"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Control",
+        "名稱": "CourseSearchController",
+        "屬性": [
+          ":"
+        ],
+        "方法": [
+          "searchCourses(filterCriteria: Dictionary): List",
+          "getCourseDetail(courseID: Integer): Course"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "User",
+        "屬性": [
+          "userID: Integer",
+          "username: String",
+          "password: String",
+          "role: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseID: Integer",
+          "courseName: String",
+          "instructor: String",
+          "department: String",
+          "timeAndLocation: String",
+          "courseOutline: String",
+          "studentList: List"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "SystemError",
+        "屬性": [
+          "errorID: Integer",
+          "errorMessage: String",
+          "timestamp: DateTime"
+        ],
+        "方法": []
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "統計分析",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginScreen",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "StatisticsAnalysisScreen",
+        "屬性": [
+          "selectedSemester: String",
+          "selectedCourse: String",
+          "selectedIndicator: String"
+        ],
+        "方法": [
+          "handleSemesterSelection(semester: String): Void",
+          "handleCourseSelection(course: String): Void",
+          "handleIndicatorSelection(indicator: String): Void",
+          "handleDownload(): Void",
+          "handlePrint(): Void",
+          "handleLogout(): Void",
+          "handleCancel(): Void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          "currentUser: User"
+        ],
+        "方法": [
+          "logout(): Boolean"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "StatisticsAnalysisController",
+        "屬性": [
+          "analysisResult: AnalysisResult"
+        ],
+        "方法": [
+          "loadStatisticsModule(): Boolean",
+          "generateReport(): Report",
+          "handleCancel(): Void"
+        ]
+      },
+      {
+        "類型": "Control",
+        "名稱": "ReportGenerator",
+        "屬性": [
+          "reportFormat: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Entity",
+        "名稱": "User",
+        "屬性": [
+          "userId: Integer",
+          "username: String",
+          "password: String",
+          "role: String"
+        ],
+        "方法": [
+          "getPassword(): String"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Course",
+        "屬性": [
+          "courseId: Integer",
+          "courseName: String",
+          "semester: String"
+        ],
+        "方法": [
+          "getCourseName(): String"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Semester",
+        "屬性": [
+          "semesterId: Integer",
+          "semesterName: String"
+        ],
+        "方法": [
+          "getSemesterName(): String"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "DataSet",
+        "屬性": [
+          "data: List<DataPoint>"
+        ],
+        "方法": [
+          "getData(): List<DataPoint>"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "DataPoint",
+        "屬性": [
+          "studentId: Integer",
+          "score: Integer"
+        ],
+        "方法": [
+          "getScore(): Integer"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "AnalysisResult",
+        "屬性": [
+          "statistics: Map<String"
+        ],
+        "方法": [
+          "getStatistics(): Map<String"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Report",
+        "屬性": [
+          "reportData: String",
+          "reportFormat: String"
+        ],
+        "方法": [
+          "getReportData(): String"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Database",
+        "屬性": [
+          "connectionStatus: Boolean"
+        ],
+        "方法": [
+          "connect(): Boolean",
+          "fetchData(query: String): DataSet",
+          "updateData(data: DataSet): Boolean"
+        ]
+      }
+    ]
+  },
+  {
+    "使用案例名稱": "產生報表",
+    "物件結構": [
+      {
+        "類型": "Boundary",
+        "名稱": "LoginScreen",
+        "屬性": [
+          "username: String",
+          "password: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "MainMenu",
+        "屬性": [
+          "reportTypes: List<String>"
+        ],
+        "方法": [
+          "displayMenu(): void",
+          "handleReportSelection(reportType: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "ReportParameterScreen",
+        "屬性": [
+          "parameters: Map<String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "ReportPreview",
+        "屬性": [
+          "reportData: byte[]"
+        ],
+        "方法": [
+          "displayPreview(reportData: byte[]): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "DownloadOption",
+        "屬性": [
+          "downloadFormats: List<String>"
+        ],
+        "方法": [
+          "displayDownloadOptions(formats: List<String>): void",
+          "handleDownloadSelection(format: String): void"
+        ]
+      },
+      {
+        "類型": "Boundary",
+        "名稱": "DownloadResult",
+        "屬性": [
+          "downloadStatus: String",
+          "downloadLink: String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Control",
+        "名稱": "AuthenticationController",
+        "屬性": [
+          "loggedInUser: User"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Control",
+        "名稱": "ReportGenerator",
+        "屬性": [
+          "reportParameters: Map<String"
+        ],
+        "方法": []
+      },
+      {
+        "類型": "Control",
+        "名稱": "ReportDownloader",
+        "屬性": [
+          "reportData: byte[]"
+        ],
+        "方法": [
+          "downloadReport(filePath: String): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "User",
+        "屬性": [
+          "userId: Integer",
+          "username: String",
+          "password: String",
+          "role: String"
+        ],
+        "方法": [
+          "getUserById(userId: Integer): User"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "Report",
+        "屬性": [
+          "reportId: Integer",
+          "reportType: String",
+          "parameters: Map<String",
+          "reportData: byte[]"
+        ],
+        "方法": [
+          "getReportById(reportId: Integer): Report",
+          "saveReport(report: Report): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "ReportParameter",
+        "屬性": [
+          "parameterId: Integer",
+          "reportType: String",
+          "parameterName: String",
+          "parameterValue: String"
+        ],
+        "方法": [
+          "getParameterByReportType(reportType: String): List<ReportParameter>",
+          "saveParameter(parameter: ReportParameter): void"
+        ]
+      },
+      {
+        "類型": "Entity",
+        "名稱": "SystemLog",
+        "屬性": [
+          "logId: Integer",
+          "timestamp: Date",
+          "message: String",
+          "level: String"
+        ],
+        "方法": []
+      }
+    ]
+  }
+]

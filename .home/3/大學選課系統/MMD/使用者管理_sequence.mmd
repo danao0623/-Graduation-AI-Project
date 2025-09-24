@@ -1,0 +1,107 @@
+sequenceDiagram
+    actor User
+    participant LoginUI
+    participant AuthenticationController
+    participant UserManagementUI
+    participant UserManagementController
+    participant User
+    participant ErrorLog
+
+    User->>LoginUI: submit login request username:String, password:String
+    LoginUI->>AuthenticationController: validateUserInformation user:User
+    alt Authentication successful
+        AuthenticationController-->>LoginUI: success
+        LoginUI->>UserManagementUI: showUserManagementInterface
+        UserManagementUI->>UserManagementController: loadUserList
+        UserManagementController->>User: getUserList
+        User-->>UserManagementController: userList:List<User>
+        UserManagementController-->>UserManagementUI: userList:List<User>
+        UserManagementUI-->>User: display userList
+    else Authentication failed
+        AuthenticationController-->>LoginUI: failure
+        LoginUI-->>User: displayMessage message:"Invalid username or password"
+    end
+
+    User->>UserManagementUI: select operation:String
+    alt Add User
+        UserManagementUI->>UserManagementController: showAddUserInterface
+        UserManagementUI-->>User: display AddUserInterface
+        User->>UserManagementUI: submit newUser:User
+        UserManagementUI->>UserManagementController: addUser newUser:User
+        alt Add User successful
+            UserManagementController->>User: addUser newUser:User
+            UserManagementController->>UserManagementUI: success
+            UserManagementUI-->>User: displayMessage message:"User added successfully"
+            UserManagementController->>UserManagementUI: refreshUserList
+            UserManagementUI->>UserManagementController: loadUserList
+            UserManagementController->>User: getUserList
+            User-->>UserManagementController: userList:List<User>
+            UserManagementController-->>UserManagementUI: userList:List<User>
+            UserManagementUI-->>User: display userList
+        else Add User failed
+            UserManagementController-->>UserManagementUI: failure
+            UserManagementUI-->>User: displayMessage message:"Failed to add user"
+            loop retry
+                User->>UserManagementUI: retry
+            end
+        end
+    else Modify User
+        UserManagementUI->>UserManagementController: showModifyUserInterface user:User
+        UserManagementUI-->>User: display ModifyUserInterface
+        User->>UserManagementUI: submit modifiedUser:User
+        UserManagementUI->>UserManagementController: modifyUser modifiedUser:User
+        alt Modify User successful
+            UserManagementController->>User: modifyUser modifiedUser:User
+            UserManagementController->>UserManagementUI: success
+            UserManagementUI-->>User: displayMessage message:"User modified successfully"
+            UserManagementController->>UserManagementUI: refreshUserList
+            UserManagementUI->>UserManagementController: loadUserList
+            UserManagementController->>User: getUserList
+            User-->>UserManagementController: userList:List<User>
+            UserManagementController-->>UserManagementUI: userList:List<User>
+            UserManagementUI-->>User: display userList
+        else Modify User failed
+            UserManagementController-->>UserManagementUI: failure
+            UserManagementUI-->>User: displayMessage message:"Failed to modify user"
+        end
+    else Delete User
+        UserManagementUI->>UserManagementController: showDeleteUserInterface user:User
+        UserManagementUI-->>User: display DeleteUserInterface
+        User->>UserManagementUI: confirm delete
+        UserManagementUI->>UserManagementController: deleteUser user:User
+        alt Delete User successful
+            UserManagementController->>User: deleteUser user:User
+            UserManagementController->>UserManagementUI: success
+            UserManagementUI-->>User: displayMessage message:"User deleted successfully"
+            UserManagementController->>UserManagementUI: refreshUserList
+            UserManagementUI->>UserManagementController: loadUserList
+            UserManagementController->>User: getUserList
+            User-->>UserManagementController: userList:List<User>
+            UserManagementController-->>UserManagementUI: userList:List<User>
+            UserManagementUI-->>User: display userList
+        else Delete User failed
+            UserManagementController-->>UserManagementUI: failure
+            UserManagementUI-->>User: displayMessage message:"Failed to delete user"
+        end
+    else
+        UserManagementUI->>UserManagementController: handleOtherOperation
+    end
+
+    alt Database operation failed
+        UserManagementController->>ErrorLog: logError errorMessage:String
+        UserManagementController-->>UserManagementUI: failure
+        UserManagementUI-->>User: displayMessage message:"Database operation failed"
+    end
+
+    alt Permission denied
+        UserManagementController->>AuthenticationController: validatePermissions operation:String
+        AuthenticationController-->>UserManagementController: permissionDenied
+        UserManagementController-->>UserManagementUI: failure
+        UserManagementUI-->>User: displayMessage message:"Permission denied"
+    end
+
+    alt System error
+        UserManagementController->>ErrorLog: logError errorMessage:String
+        UserManagementController-->>UserManagementUI: failure
+        UserManagementUI-->>User: displayMessage message:"System error"
+    end

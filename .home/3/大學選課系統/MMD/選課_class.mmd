@@ -1,0 +1,18 @@
+classDiagram
+LoginUI --> AuthenticationController
+AuthenticationController --> Student
+AuthenticationController --> SystemLog
+LoginUI --> SelectionResultUI
+LoginUI --> ErrorUI
+CourseCatalogUI --> CourseCatalogController
+CourseCatalogController --> Course
+CourseCatalogUI --> SelectionResultUI
+CourseCatalogUI --> ErrorUI
+CourseCatalogUI --> Student
+CourseSelectionController --> Course
+CourseSelectionController --> Student
+CourseSelectionController --> SystemLog
+SelectionResultUI --> Student
+StudentCourseListUI --> Student
+ErrorUI --> SystemLog
+Student --> Course

@@ -1,0 +1,13 @@
+classDiagram
+LoginScreen --> AuthenticationController
+MainMenu --> AuthenticationController
+MainMenu --> ReportGenerator
+ReportParameterScreen --> ReportGenerator
+ReportPreview --> ReportGenerator
+DownloadOption --> ReportDownloader
+DownloadResult --> ReportDownloader
+AuthenticationController --> User
+ReportGenerator --> Report
+ReportGenerator --> ReportParameter
+ReportDownloader --> Report
+ReportParameterScreen --> ReportParameter

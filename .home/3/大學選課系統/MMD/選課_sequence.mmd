@@ -1,0 +1,62 @@
+sequenceDiagram
+    actor User
+    participant LoginUI
+    participant AuthenticationController
+    participant CourseCatalogUI
+    participant CourseCatalogController
+    participant CourseSelectionController
+    participant SelectionResultUI
+    participant StudentCourseListUI
+    participant ErrorUI
+    participant SystemLog
+
+    User->>LoginUI: login(username, password)
+    LoginUI->>AuthenticationController: authenticate(username, password)
+    alt Authentication successful
+        AuthenticationController-->>LoginUI: success
+        LoginUI->>User: displayLoginSuccess()
+        User->>CourseCatalogUI: viewCourseCatalog()
+        CourseCatalogUI->>CourseCatalogController: getCourseCatalog()
+        CourseCatalogController-->>CourseCatalogUI: courses
+        CourseCatalogUI->>User: displayCourseCatalog(courses)
+        User->>CourseCatalogUI: selectCourse(course)
+        CourseCatalogUI->>CourseSelectionController: selectCourse(course)
+        CourseSelectionController->>CourseSelectionController: checkCourseAvailability(course)
+        alt Course available
+            CourseSelectionController-->>CourseSelectionController: true
+            CourseSelectionController->>Student: addCourse(course)
+            Student-->>CourseSelectionController: success
+            CourseSelectionController-->>SelectionResultUI: successMessage
+            SelectionResultUI->>User: displaySelectionResult(successMessage)
+            User->>StudentCourseListUI: viewCourseList()
+            StudentCourseListUI->>Student: getEnrolledCourses()
+            Student-->>StudentCourseListUI: enrolledCourses
+            StudentCourseListUI->>User: displayCourseList(enrolledCourses)
+        else Course unavailable
+            alt Course full
+                CourseSelectionController-->>SelectionResultUI: courseFullMessage
+                SelectionResultUI->>User: displaySelectionResult(courseFullMessage)
+            else Time conflict
+                CourseSelectionController-->>SelectionResultUI: timeConflictMessage
+                SelectionResultUI->>User: displaySelectionResult(timeConflictMessage)
+            else No eligibility
+                CourseSelectionController-->>SelectionResultUI: noEligibilityMessage
+                SelectionResultUI->>User: displaySelectionResult(noEligibilityMessage)
+            end
+        end
+    else Authentication failed
+        AuthenticationController-->>LoginUI: failure
+        LoginUI->>User: displayLoginFailure()
+    end
+
+    alt System error
+        CourseSelectionController->>SystemLog: logError(errorMessage)
+        CourseSelectionController-->>ErrorUI: errorMessage
+        ErrorUI->>User: displayError(errorMessage)
+    end
+
+    alt Database error
+        CourseSelectionController->>SystemLog: logError(databaseErrorMessage)
+        CourseSelectionController-->>ErrorUI: databaseErrorMessage
+        ErrorUI->>User: displayError(databaseErrorMessage)
+    end

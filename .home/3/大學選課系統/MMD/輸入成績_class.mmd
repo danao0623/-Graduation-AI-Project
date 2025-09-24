@@ -1,0 +1,11 @@
+classDiagram
+LoginUI --> AuthenticationController
+AuthenticationController --> Teacher
+LoginUI --> CourseSelectionUI
+CourseSelectionUI --> AuthenticationController
+CourseSelectionUI --> StudentListUI
+StudentListUI --> GradeInputUI
+GradeInputUI --> GradeInputController
+GradeInputController --> Grade
+GradeInputController --> SystemLog
+GradeInputUI --> GradeInputResultUI

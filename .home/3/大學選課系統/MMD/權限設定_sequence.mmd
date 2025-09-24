@@ -1,0 +1,79 @@
+sequenceDiagram
+    actor User
+    participant LoginUI
+    participant AuthenticationController
+    participant AuthorizationUI
+    participant PermissionController
+    participant ErrorHandler
+
+    User->>LoginUI: username, password
+    LoginUI->>AuthenticationController: checkAuthorization(username)
+    alt Authentication successful
+        AuthenticationController-->>LoginUI: true
+        LoginUI->>AuthorizationUI: displayPermissions()
+        AuthorizationUI->>PermissionController: getRole()
+        PermissionController->>PermissionController: loadPermissions(role)
+        alt Role exists
+            PermissionController-->>AuthorizationUI: permissionList
+            AuthorizationUI->>User: displayPermissions(permissionList)
+            loop User modifies permissions
+                User->>AuthorizationUI: selected permissions
+                AuthorizationUI->>PermissionController: updatePermissions(role, permissions)
+                alt Permission update successful
+                    PermissionController-->>AuthorizationUI: success
+                    AuthorizationUI->>User: displaySummary(summary)
+                else Permission update failed
+                    PermissionController->>ErrorHandler: handleDatabaseError()
+                    ErrorHandler->>AuthorizationUI: displayMessage("System error")
+                end
+            end
+            User->>AuthorizationUI: confirm
+            AuthorizationUI->>PermissionController: savePermissions(role, permissions)
+            alt Save successful
+                PermissionController->>AuthorizationUI: success
+                AuthorizationUI->>User: displayMessage("Settings saved successfully")
+            else Save failed
+                PermissionController->>ErrorHandler: handleDatabaseError()
+                ErrorHandler->>AuthorizationUI: displayMessage("System error")
+            end
+        else Role does not exist
+            PermissionController->>ErrorHandler: handleAuthorizationError()
+            ErrorHandler->>AuthorizationUI: displayMessage("Role does not exist")
+        end
+    else Authentication failed
+        AuthenticationController->>ErrorHandler: handleAuthenticationError()
+        ErrorHandler->>LoginUI: displayMessage("Incorrect username or password")
+    end
+
+    alt User access permission page
+        User->>AuthorizationUI: access permission page
+        AuthorizationUI->>AuthenticationController: checkAuthorization(username)
+        alt Authorization successful
+            AuthenticationController-->>AuthorizationUI: true
+        else Authorization failed
+            AuthenticationController->>ErrorHandler: handleAuthorizationError()
+            ErrorHandler->>AuthorizationUI: displayMessage("Insufficient permissions")
+        end
+    end
+
+    alt User selects a permission
+        User->>AuthorizationUI: select permission
+        AuthorizationUI->>PermissionController: checkPermissionExists(permission)
+        alt Permission exists
+            PermissionController-->>AuthorizationUI: true
+        else Permission does not exist
+            PermissionController->>ErrorHandler: handleAuthorizationError()
+            ErrorHandler->>AuthorizationUI: displayMessage("Permission does not exist")
+        end
+    end
+
+    alt Database operation failed
+        AuthorizationUI->>PermissionController: savePermissions(role, permissions)
+        PermissionController->>ErrorHandler: handleDatabaseError()
+        ErrorHandler->>AuthorizationUI: displayMessage("System error")
+        ErrorHandler->>ErrorHandler: logError(message)
+    end
+
+    User->>AuthorizationUI: cancel
+    AuthorizationUI->>AuthorizationUI: cancel operation
+    AuthorizationUI->>User: return to permission page

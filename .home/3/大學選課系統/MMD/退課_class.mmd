@@ -1,0 +1,9 @@
+classDiagram
+LoginUI --> AuthenticationController
+AuthenticationController --> Student
+CourseSelectionUI --> DropCourseController
+DropCourseController --> Student
+DropCourseController --> Course
+DropCourseConfirmationUI --> DropCourseController
+DropCourseController --> SystemLog
+CourseSelectionUI --> Course

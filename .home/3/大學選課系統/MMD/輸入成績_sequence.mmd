@@ -1,0 +1,59 @@
+sequenceDiagram
+    actor Teacher
+    participant LoginUI
+    participant AuthenticationController
+    participant CourseSelectionUI
+    participant StudentListUI
+    participant GradeInputUI
+    participant GradeInputController
+    participant GradeInputResultUI
+    participant SystemLog
+
+    Teacher->>LoginUI: username, password
+    LoginUI->>AuthenticationController: authenticate(username, password)
+    alt Authentication successful
+        AuthenticationController-->>LoginUI: success
+        LoginUI->>LoginUI: displayLoginSuccess()
+        LoginUI->>CourseSelectionUI: displayCourseList(courses)
+        Teacher->>CourseSelectionUI: selectCourse(courseID)
+        CourseSelectionUI->>StudentListUI: displayStudentList(students)
+        loop for each student
+            StudentListUI->>GradeInputUI: displayStudent(studentID, studentName)
+            Teacher->>GradeInputUI: getStudentID(), getGrade()
+            GradeInputUI->>GradeInputController: saveGrade(studentID, courseID, grade)
+            alt Grade format is valid
+                GradeInputController->>GradeInputController: checkGradeFormat(grade)
+                GradeInputController-->>GradeInputUI: success
+                GradeInputUI->>GradeInputUI: displayGradeInputResult("Grade saved successfully")
+            else Grade format is invalid
+                GradeInputController-->>GradeInputUI: error
+                GradeInputUI->>GradeInputUI: displayError("Invalid grade format")
+            end
+        end
+        Teacher->>GradeInputController: confirmGrades()
+        GradeInputController->>GradeInputController: saveGrades(grades)
+        alt Save grades successful
+            GradeInputController-->>GradeInputResultUI: success
+            GradeInputResultUI->>GradeInputResultUI: displayMessage("Grades saved successfully")
+            GradeInputController->>SystemLog: log(success message)
+        else System error
+            GradeInputController->>GradeInputController: handleSystemError()
+            GradeInputController-->>GradeInputResultUI: error
+            GradeInputResultUI->>GradeInputResultUI: displayMessage("System error. Please try again later.")
+            GradeInputController->>SystemLog: log(error message)
+        else Network error
+            GradeInputController->>GradeInputController: handleNetworkError()
+            GradeInputController-->>GradeInputResultUI: error
+            GradeInputResultUI->>GradeInputResultUI: displayMessage("Network error. Please check your connection.")
+            GradeInputController->>SystemLog: log(error message)
+        end
+    else Authentication failed
+        AuthenticationController-->>LoginUI: failure
+        LoginUI->>LoginUI: displayLoginFailure()
+    end
+    alt Course does not exist
+        Teacher->>CourseSelectionUI: selectCourse(courseID)
+        CourseSelectionUI->>AuthenticationController: checkCourseExists(courseID)
+        AuthenticationController-->>CourseSelectionUI: false
+        CourseSelectionUI->>CourseSelectionUI: displayError("Course does not exist")
+    end

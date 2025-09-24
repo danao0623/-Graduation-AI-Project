@@ -1,0 +1,125 @@
+erDiagram
+    Student {
+        string studentID PK
+        string studentName
+    }
+    Course {
+        int courseId PK
+        string courseName
+        string semester
+    }
+    SystemLog {
+        int logId PK
+        string timestamp
+        string message
+        string level
+    }
+    CourseSchedule {
+        string courseId FK
+        string time
+        string location
+        string teacher FK
+    }
+    User {
+        int userId PK
+        string username
+        string password
+        string role FK
+    }
+    Location {
+        int locationId PK
+        string locationName
+    }
+    Teacher {
+        string teacherID PK
+        string username
+        string password
+    }
+    Grade {
+        string studentID FK
+        string courseID FK
+        int grade
+    }
+    MaintenanceTask {
+        int taskID PK
+        string taskType
+        string parameters
+        string script
+        string status
+    }
+    SystemResource {
+        int resourceID PK
+        string resourceType
+        int usage
+    }
+    Database {
+        string connectionStatus
+    }
+    SystemUpdate {
+        int updateID PK
+        string version
+        string url
+    }
+    CodeDeployment {
+        int deploymentID PK
+        string codeVersion
+        string path
+    }
+    ErrorLog {
+        int logId PK
+        string timestamp
+        string errorMessage
+    }
+    Role {
+        int roleID PK
+        string roleName
+    }
+    Permission {
+        int permissionID PK
+        string permissionName
+    }
+    RolePermission {
+        int roleID FK
+        int permissionID FK
+    }
+    SystemError {
+        int errorID PK
+        string errorMessage
+        string timestamp
+    }
+    Semester {
+        int semesterId PK
+        string semesterName
+    }
+    DataSet {
+        string data
+    }
+    DataPoint {
+        int studentId FK
+        int score
+    }
+    AnalysisResult {
+        string statistics
+    }
+    Report {
+        int reportId PK
+        string reportType
+        string parameters
+        string reportData
+    }
+    ReportParameter {
+        int parameterId PK
+        string reportType
+        string parameterName
+        string parameterValue
+    }
+    Student ||--o{ Grade : has
+    Course ||--o{ Grade : has
+    Course ||--o{ CourseSchedule : has
+    User ||--o{ Role : has
+    Teacher ||--o{ CourseSchedule : teaches
+    Role ||--o{ RolePermission : has
+    Permission ||--o{ RolePermission : has
+    Course ||--o{ Semester : belongs_to
+    Student ||--o{ DataPoint : has
+    Report ||--o{ ReportParameter : has

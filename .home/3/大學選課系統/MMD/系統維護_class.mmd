@@ -1,0 +1,10 @@
+classDiagram
+LoginUI --> AuthenticationController
+MaintenanceMenuUI --> MaintenanceController
+AuthenticationController --> User
+MaintenanceController --> MaintenanceTask
+MaintenanceController --> SystemLog
+MaintenanceController --> Database
+MaintenanceController --> SystemUpdate
+MaintenanceController --> CodeDeployment
+MaintenanceController --> SystemResource
